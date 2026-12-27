@@ -54,7 +54,19 @@
           {{ sent() }} van de {{ data.deliveries.length }} mails
           {{ data.preview ? 'klaargezet' : 'verstuurd' }}
         </h2>
-        <p>Een nieuwe link werkt 7 dagen en vervangt de vorige. Het lootje blijft hetzelfde.</p>
+        <p>
+          @if (data.exchangeDate) {
+            Cadeau-uitwisseling op <strong>{{ formatGiftDate(data.exchangeDate) }}</strong>.
+          }
+          @if (data.expired) {
+            Alle links zijn verlopen. Je kunt deze trekking afsluiten.
+          } @else {
+            @if (data.exchangeDate) {
+              Alle links werken tot en met die dag om 23.59 uur (Belgische tijd).
+            }
+            Een nieuwe link vervangt de vorige. Het lootje blijft hetzelfde.
+          }
+        </p>
         <ul>
           @for (person of data.deliveries; track person.email; let i = $index) {
             <li class="row">
@@ -67,7 +79,7 @@
               <button
                 type="button"
                 class="link"
-                [disabled]="busy()"
+                [disabled]="busy() || data.expired"
                 (click)="resend(i, data.version)"
                 [attr.aria-label]="'Nieuwe link voor ' + person.name"
               >

@@ -10,6 +10,9 @@ describe('DrawForm', () => {
     const remove = (number: number) =>
       page.querySelector<HTMLButtonElement>('[aria-label="Deelnemer ' + number + ' verwijderen"]')!;
     expect(page.querySelector<HTMLInputElement>('[inputmode=decimal]')!.value).toBe('20');
+    const date = page.querySelector<HTMLInputElement>('[type=date]')!;
+    expect(date.value).toBe('');
+    expect(date.min).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     expect(names()).toHaveLength(5);
     page.querySelector<HTMLButtonElement>('.add')!.click();
     await fixture.whenStable();
@@ -38,6 +41,7 @@ describe('DrawForm', () => {
       field.dispatchEvent(new Event('input'));
     };
     fill('[inputmode=decimal]', '20,50');
+    fill('[type=date]', '2099-12-24');
     for (let i = 1; i <= 5; i++) {
       fill('[aria-label="Naam ' + i + '"]', 'Gast ' + i);
       fill('[aria-label="E-mailadres ' + i + '"]', 'test' + i + '@example.org');
@@ -52,8 +56,11 @@ describe('DrawForm', () => {
     page.querySelector<HTMLButtonElement>('button[type=submit]')!.click();
     await fixture.whenStable();
     expect(page.textContent).toContain('Klopt alles?');
+    expect(page.textContent).toContain('24 december 2099');
     expect(start).not.toHaveBeenCalled();
     page.querySelector<HTMLButtonElement>('.primary')!.click();
-    expect(start).toHaveBeenCalledWith(expect.objectContaining({ budget: 20.5 }));
+    expect(start).toHaveBeenCalledWith(
+      expect.objectContaining({ budget: 20.5, exchangeDate: '2099-12-24' }),
+    );
   });
 });

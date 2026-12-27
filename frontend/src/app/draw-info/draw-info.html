@@ -24,12 +24,19 @@
   </p>
   <h3>Deel je wensen</h3>
   <p>
-    Via je persoonlijke link zie je de wensen van de ander en vul je je eigen lijstje in. De link
-    werkt <strong>7 dagen</strong>. Kom gerust nog eens kijken en stuur de link niet door.
+    Via je persoonlijke link zie je de wensen van de ander en vul je je eigen lijstje in.
+    @if (exchangeDate(); as date) {
+      Je link werkt tot en met <strong>{{ formatGiftDate(date) }}</strong> om 23.59 uur (Belgische
+      tijd).
+    } @else {
+      De links werken tot en met de <strong>dag van de cadeau-uitwisseling</strong>.
+    }
+    In je mail staat de vervaldatum. Kom gerust nog eens kijken en stuur de link niet door.
   </p>
   <h3>Geen mail of een verlopen link?</h3>
   <p>
-    Kijk in je spamfolder. De organisator kan je een nieuwe link sturen. Je lootje blijft hetzelfde.
+    Kijk in je spamfolder. Tot en met de feestdag kan de organisator je een nieuwe link sturen. Je
+    lootje blijft hetzelfde.
   </p>
   <aside>
     Jullie vormen één kring. Niemand trekt zichzelf en geen twee mensen trekken elkaar. Wie een
@@ -42,7 +49,8 @@
       de site heeft geïnstalleerd. Bij het inloggen lees je ook waar je die zelf vindt.
     </p>
     <p>
-      Vul de naam van je trekking, de richtprijs en minstens drie deelnemers in. Kies
+      Kies de feestdatum en de richtprijs. Vul de naam van je trekking en minstens drie deelnemers
+      in. Klik op
       <strong>Gegevens controleren</strong> en bevestig met
       <strong>Lootjes trekken en mailen</strong>. In de testmodus blijven de mails in het lokale
       postvak.

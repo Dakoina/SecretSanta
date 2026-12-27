@@ -109,9 +109,13 @@ Open je HTTPS-adres in een privévenster. Controleer dat de startpagina verschij
 Bij de installatie maakt `bash init.sh` een willekeurige beheersleutel. Open `.env` op de server, bijvoorbeeld met `nano .env`. Kopieer alleen de waarde achter `SANTA_ADMIN_KEY=`. In de lokale Windows-demo staat de sleutel in `.local/demo/beheersleutel.txt`. Bewaar de sleutel in een wachtwoordbeheerder. Is iemand anders de organisator, deel dan alleen de sleutel via een privéverbinding. Deelnemers krijgen elk hun eigen link.
 
 1. Kies **Trekking beheren**, vul de sleutel in en kies **Verder**. Bij de eerste aanmelding staat het formulier meteen klaar. Ben je nog op je eigen lootje, kies dan eerst **Afmelden**.
-2. Geef de trekking een naam en pas desgewenst de richtprijs van € 20 aan. Vul voor iedereen een unieke naam en een eigen e-mailadres in. Voeg personen toe of verwijder lege rijen tot je groep klopt. Er zijn minstens drie personen nodig.
+2. Geef de trekking een naam en kies de datum van de cadeau-uitwisseling. Pas desgewenst de richtprijs van € 20 aan. Vul voor iedereen een unieke naam en een eigen e-mailadres in. Voeg personen toe of verwijder lege rijen tot je groep klopt. Er zijn minstens drie personen nodig.
 3. Kies **Gegevens controleren**. Met **Aanpassen** kun je fouten nog verbeteren. Bevestig met **Lootjes trekken en mailen** of, in de proef, **Testtrekking starten**. Daarna liggen alle namen en adressen vast.
 4. Controleer de verzendstatus per persoon. De beheerpagina toont geen koppels of wensen. **Nieuwe link** stuurt hetzelfde lootje nogmaals naar het oorspronkelijke adres.
+
+De uitnodigingen vertrekken meteen na bevestiging. Alle links vervallen bij het begin van de dag na de cadeau-uitwisseling in de tijdzone `Europe/Brussels`. De gekozen datum ligt na de bevestiging vast en geldt ook voor vervangende links. Na die datum kun je de trekking nog afsluiten. De app wist gegevens pas bij het afsluiten.
+
+Bij een upgrade van v1.0.0 blijven bestaande trekkingen zonder feestdatum hun oorspronkelijke vervaltijden behouden. Alleen bij deze oudere trekkingen is een vervangende link opnieuw zeven dagen geldig.
 
 ### Eerst een testmail sturen
 
@@ -135,7 +139,7 @@ Ben je de sleutel kwijt en heb je toegang tot de server? Lees de waarde terug ui
 | Een mail ontbreekt | Controleer de spamfolder en de verzendstatus. Corrigeer zo nodig de SMTP-instellingen. Gebruik **Nieuwe link** voor de betreffende persoon. |
 | De browser verliest de verbinding tijdens het versturen | Meld je opnieuw aan en controleer de status. De verdeling wordt voor de eerste mail bewaard. De app is bedoeld voor kleine groepen en verstuurt de berichten achter elkaar. |
 | De link opent alleen de startpagina | Kopieer de volledige URL, inclusief het deel vanaf `#lootje=`. Controleer of een mailfilter de URL heeft aangepast. |
-| Een link is verlopen | Vraag de organisator om een nieuwe. Een nieuwe mail gaat altijd naar het oorspronkelijk gekozen adres. |
+| Een link is verlopen | Controleer de datum en gebruik de meest recente mail. Tot en met de feestdag kan de organisator een nieuwe link sturen naar het oorspronkelijke adres. |
 | De trekking is intussen gewijzigd | Herlaad de pagina en meld je opnieuw aan. Een oud tabblad kan geen volgende editie afsluiten of uitnodigingen voor die editie versturen. |
 | Twee groepen willen tegelijk spelen | Gebruik per groep een eigen installatiemap, sleutel, hostnaam en lokale poort. |
 

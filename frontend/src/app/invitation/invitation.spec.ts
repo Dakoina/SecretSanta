@@ -10,6 +10,7 @@ const ticket = {
   wishes: 'Boek',
   recipientWishes: '',
   budget: 25,
+  exchangeDate: '2030-12-24',
   expires: Date.now() + 600000,
 };
 
@@ -33,6 +34,7 @@ describe('Invitation', () => {
     });
     const page: HTMLElement = fixture.nativeElement;
     expect(page.querySelector('h1')?.textContent).toBe('Jan');
+    expect(page.textContent).toContain('24 december 2030');
     const field = page.querySelector('textarea')!;
     expect(field.value).toBe('Boek');
     field.value = 'Een pet';
@@ -54,5 +56,29 @@ describe('Invitation', () => {
     });
     expect(fixture.nativeElement.textContent).toContain('Deze link werkt niet meer');
     expect(fixture.nativeElement.querySelector('textarea')).toBeNull();
+  });
+
+  it('keeps tickets open beyond the browser timeout limit, then expires them', async () => {
+    const lifetime = 42 * 24 * 60 * 60 * 1000;
+    vi.useFakeTimers({ toFake: ['Date', 'setTimeout', 'clearTimeout'] });
+    try {
+      const response = Promise.resolve({ ...ticket, expires: Date.now() + lifetime });
+      TestBed.configureTestingModule({
+        providers: [{ provide: SantaApi, useValue: { ticket: () => response } }],
+      });
+      const fixture = TestBed.createComponent(Invitation);
+      fixture.componentRef.setInput('token', 'example');
+      fixture.detectChanges();
+      await response;
+      vi.advanceTimersByTime(lifetime - 1);
+      fixture.detectChanges();
+      expect(fixture.nativeElement.querySelector('textarea')).toBeTruthy();
+      vi.advanceTimersByTime(1);
+      fixture.detectChanges();
+      expect(fixture.nativeElement.textContent).toContain('Deze link werkt niet meer');
+      expect(fixture.nativeElement.querySelector('textarea')).toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

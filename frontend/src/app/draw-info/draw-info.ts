@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
+import { formatGiftDate } from '../santa-api';
 
 @Component({
   imports: [],
@@ -6,4 +7,7 @@ import { Component } from '@angular/core';
   styleUrl: './draw-info.css',
   templateUrl: './draw-info.html',
 })
-export class DrawInfo {}
+export class DrawInfo {
+  readonly exchangeDate = input<string | null>();
+  protected readonly formatGiftDate = formatGiftDate;
+}

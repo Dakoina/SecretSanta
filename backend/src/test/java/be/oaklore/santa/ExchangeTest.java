@@ -22,7 +22,7 @@ class ExchangeTest {
     private final Clock start = Clock.fixed(Instant.parse("2026-12-23T09:00:00Z"), ZoneOffset.UTC);
     private final List<Draw.Guest> guests = new ArrayList<>(List.of("Ada", "Bram", "Cy", "Dani", "Ella")
         .stream().map(n -> new Draw.Guest(n, n + "@example.org")).toList());
-    private final Draw.Request request = new Draw.Request("Ons feest", new BigDecimal("25.50"), guests);
+    private final Draw.Request request = new Draw.Request("Ons feest", new BigDecimal("25.50"), guests, "2026-12-24");
     private ProjectStore store;
     private Invitations mail;
     private Exchange exchange;
@@ -77,7 +77,7 @@ class ExchangeTest {
 
     @Test void invitationEscapesHtmlAndUsesTheSameLinkInBothParts() throws IOException {
         guests.set(0, new Draw.Guest("<img src=x>", "ada@example.org"));
-        exchange.start(new Draw.Request("Kerst & feest", BigDecimal.valueOf(20), guests), 0);
+        exchange.start(new Draw.Request("Kerst & feest", BigDecimal.valueOf(20), guests, "2026-12-24"), 0);
         for (int i=0; i<guests.size(); i++) {
             var html = Files.readString(dir.resolve("postvak/mail-" + (i + 1) + ".html"));
             assertFalse(html.contains("<img"));
@@ -112,7 +112,7 @@ class ExchangeTest {
     @Test void extraParticipantsReceiveAUniqueLinkAndRemainInTheSameCircle() throws IOException {
         guests.add(new Draw.Guest("Flor", "flor@example.org"));
         guests.add(new Draw.Guest("Greet", "greet@example.org"));
-        var state = exchange.start(new Draw.Request("Kerst", BigDecimal.valueOf(20), guests), 0);
+        var state = exchange.start(new Draw.Request("Kerst", BigDecimal.valueOf(20), guests, "2026-12-24"), 0);
         assertEquals(7, state.deliveries().size());
         var uniqueKeys = new HashSet<String>();
         for (int i=0; i<guests.size(); i++) {
@@ -172,19 +172,67 @@ class ExchangeTest {
         assertThrows(SecurityException.class, () -> exchange.ticket(Access.issue(), ""));
     }
 
-    @Test void expiresAtExactlySevenDaysAndResendRevokesOldLink() throws IOException {
-        exchange.start(request, 0);
+    @Test void sharedDeadlineIsInclusiveInBrusselsAndResendDoesNotExtendIt() throws IOException {
+        var state = exchange.start(request, 0);
         var original = key(1);
-        var nearExpiry = new Exchange(store, mail, Clock.offset(start, Duration.ofDays(7).minusMillis(1)));
-        var ticket = nearExpiry.ticket(original, "Een trui");
-        var later = new Exchange(store, mail, Clock.offset(start, Duration.ofDays(7)));
-        assertThrows(SecurityException.class, () -> later.ticket(original, null));
-        assertThrows(SecurityException.class, () -> later.ticket(original, "te laat"));
-        later.resend(1, later.status().version());
-        assertThrows(SecurityException.class, () -> nearExpiry.ticket(original, null));
-        var renewed = later.ticket(key(1), null);
-        assertEquals(ticket.recipient(), renewed.recipient());
-        assertEquals("Een trui", renewed.wishes());
+        var ticket = exchange.ticket(original, "Een trui");
+        var deadline = Instant.parse("2026-12-24T23:00:00Z");
+        assertEquals("2026-12-24", state.exchangeDate());
+        assertTrue(state.deliveries().stream().allMatch(d -> d.expires() == deadline.toEpochMilli()));
+        assertEquals(deadline.toEpochMilli(), ticket.expires());
+        assertTrue(message(1).contains("24 december 2026"));
+        assertTrue(Files.readString(dir.resolve("postvak/mail-2.html")).contains("24 december 2026"));
+        var near = new Exchange(store, mail, Clock.fixed(deadline.minusMillis(1), ZoneOffset.UTC));
+        assertEquals(ticket, near.ticket(original, null));
+        near.resend(1, state.version());
+        assertThrows(SecurityException.class, () -> exchange.ticket(original, null));
+        var renewed = key(1);
+        assertEquals(ticket, near.ticket(renewed, null));
+        var later = new Exchange(store, mail, Clock.fixed(deadline, ZoneOffset.UTC));
+        assertTrue(later.status().expired());
+        assertThrows(SecurityException.class, () -> later.ticket(renewed, null));
+        assertThrows(SecurityException.class, () -> later.ticket(renewed, "te laat"));
+        assertThrows(IllegalStateException.class, () -> later.resend(1, state.version()));
+        assertEquals(renewed, key(1));
+        assertTrue(later.close(state.version()).closed());
+    }
+
+    @Test void brusselsCalendarHandlesSummerWinterAndLeapDay() {
+        assertEquals(Instant.parse("2027-03-28T22:00:00Z"), GiftDate.deadline("2027-03-28"));
+        assertEquals(Instant.parse("2027-10-31T23:00:00Z"), GiftDate.deadline("2027-10-31"));
+        assertEquals(Instant.parse("2028-02-29T23:00:00Z"), GiftDate.deadline("2028-02-29"));
+        var late = Clock.fixed(Instant.parse("2026-12-23T23:15:00Z"), ZoneOffset.UTC);
+        assertThrows(IllegalArgumentException.class, () -> GiftDate.validate("2026-12-23", late));
+        GiftDate.validate("2026-12-24", late);
+        GiftDate.validate("2027-12-24", late);
+    }
+
+    @Test void missingPastAndImpossibleDatesAreRejectedBeforeAnyMail() {
+        for (String date : Arrays.asList(null, "", "2026-12-22", "2027-02-29", "2026-13-24", "24/12/2026")) {
+            var bad = new Draw.Request("Kerst", BigDecimal.TEN, guests, date);
+            assertThrows(IllegalArgumentException.class, () -> exchange.start(bad, 0));
+            assertNull(store.read());
+            assertFalse(Files.exists(dir.resolve("postvak")));
+        }
+    }
+
+    @Test void legacyDrawsKeepAbsoluteExpiryAndPreviousRenewalPolicy() throws IOException {
+        var state = exchange.start(request, 0);
+        var original = key(0);
+        var before = exchange.ticket(original, "Een boek");
+        var file = dir.resolve("trekking.json");
+        var json = new ObjectMapper();
+        var old = (com.fasterxml.jackson.databind.node.ObjectNode) json.readTree(file.toFile());
+        old.remove("exchangeDate");
+        json.writeValue(file.toFile(), old);
+        var later = new Exchange(store, mail, Clock.offset(start, Duration.ofHours(2)));
+        assertNull(later.status().exchangeDate());
+        var preserved = later.ticket(original, null);
+        assertEquals(before.expires(), preserved.expires());
+        assertEquals(before.wishes(), preserved.wishes());
+        assertEquals(before.recipient(), preserved.recipient());
+        later.resend(0, state.version());
+        assertEquals(start.instant().plus(Duration.ofHours(170)).toEpochMilli(), later.ticket(key(0), null).expires());
     }
 
     @Test void failedMailCanBeRetriedAfterRestartWithoutRedrawing() throws IOException {
@@ -222,7 +270,7 @@ class ExchangeTest {
         assertThrows(IllegalStateException.class, () -> exchange.start(request, 0));
 
         var restarted = new Exchange(store, mail, start);
-        var second = restarted.start(new Draw.Request("Nieuw feest", BigDecimal.TEN, guests.subList(0, 3)),
+        var second = restarted.start(new Draw.Request("Nieuw feest", BigDecimal.TEN, guests.subList(0, 3), "2026-12-24"),
             closed.version());
         assertFalse(second.closed());
         assertEquals(3, second.deliveries().size());
@@ -240,10 +288,10 @@ class ExchangeTest {
             guests.set(1, bad);
             assertThrows(IllegalArgumentException.class, () -> exchange.start(request, 0));
         }
-        assertThrows(IllegalArgumentException.class, () -> exchange.start(new Draw.Request("Kerst", BigDecimal.ZERO, guests), 0));
+        assertThrows(IllegalArgumentException.class, () -> exchange.start(new Draw.Request("Kerst", BigDecimal.ZERO, guests, "2026-12-24"), 0));
         guests.set(1, new Draw.Guest("Bram", "bram@example.org"));
         for (int n=0; n<3; n++) {
-            var small = new Draw.Request("Kerst", BigDecimal.TEN, guests.subList(0, n));
+            var small = new Draw.Request("Kerst", BigDecimal.TEN, guests.subList(0, n), "2026-12-24");
             assertThrows(IllegalArgumentException.class, () -> exchange.start(small, 0));
         }
         assertFalse(exchange.status().started());

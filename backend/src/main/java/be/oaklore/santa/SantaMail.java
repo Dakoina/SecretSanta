@@ -24,11 +24,14 @@ record SantaMail(String subject, String text, String html) {
         var recipient = project.members().get(giver.recipient());
         var amount = project.budget().stripTrailingZeros();
         String price = amount.setScale(amount.scale() > 0 ? 2 : 0).toPlainString().replace('.', ',');
-        String until = DATE.format(Instant.ofEpochMilli(giver.expires()));
+        String validity = project.exchangeDate() == null
+            ? "Je persoonlijke link werkt tot " + DATE.format(Instant.ofEpochMilli(giver.expires())) + " (Belgische tijd)."
+            : "We wisselen de cadeaus uit op " + GiftDate.display(project.exchangeDate())
+                + ". Je persoonlijke link werkt die dag nog tot en met 23.59 uur (Belgische tijd).";
         return card("Je lootje voor " + project.title(), project.title(), "Dag " + giver.name() + ",",
             "Jij bent de Secret Santa van " + recipient.name() + "!",
             "We mikken op ongeveer € " + price + ". Een ludiek cadeau is altijd welkom!",
-            "Je persoonlijke link werkt 7 dagen, tot " + until + " (Belgische tijd). Stuur hem niet door. "
+            validity + " Stuur je link niet door. "
                 + "Is het lijstje nog leeg? Kijk dan later nog eens via dezelfde link.",
             "Bekijk en deel je wensen", link, "Veel plezier met zoeken!");
     }

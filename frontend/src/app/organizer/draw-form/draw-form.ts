@@ -19,7 +19,7 @@ import {
   pattern,
   required,
 } from '@angular/forms/signals';
-import { Project, euros } from '../../santa-api';
+import { Project, formatGiftDate, todayInBrussels, euros } from '../../santa-api';
 
 @Component({
   selector: 'app-draw-form',
@@ -31,12 +31,15 @@ export class DrawForm {
   private readonly injector = inject(Injector);
   private readonly names = viewChildren<ElementRef<HTMLInputElement>>('guestName');
   protected readonly minimum = 3;
+  protected readonly today = todayInBrussels();
+  protected readonly formatGiftDate = formatGiftDate;
   readonly preview = input(false);
   readonly busy = input(false);
   readonly start = output<Project>();
   protected readonly model = signal({
     title: 'Kerst met de familie',
     budget: '20',
+    exchangeDate: '',
     guests: Array.from({ length: 5 }, () => ({ name: '', email: '' })),
   });
   protected readonly fields = form(this.model, (s) => {
@@ -44,6 +47,7 @@ export class DrawForm {
     pattern(s.title, /\S/);
     maxLength(s.title, 60);
     required(s.budget);
+    required(s.exchangeDate);
     pattern(s.budget, /^\d{1,4}([.,]\d{1,2})?$/);
     applyEach(s.guests, (g) => {
       required(g.name);
@@ -83,6 +87,8 @@ export class DrawForm {
     if (this.fields.title().invalid()) this.error.set('Geef je trekking een naam.');
     else if (this.fields.budget().invalid() || this.amount() <= 0 || this.amount() > 9999)
       this.error.set('Kies een richtprijs tussen € 0,01 en € 9.999 met maximaal twee decimalen.');
+    else if (this.fields.exchangeDate().invalid() || this.model().exchangeDate < todayInBrussels())
+      this.error.set('Kies vandaag of een latere datum voor de cadeau-uitwisseling.');
     else if (this.fields().invalid())
       this.error.set(
         'Vul voor iedereen een naam en geldig e-mailadres in of verwijder de lege rij.',

@@ -6,7 +6,17 @@
   align-items: center;
 }
 .details {
-  grid-template-columns: 1.65fr 1fr;
+  grid-template-columns: 1fr 1fr;
+}
+.details label:first-child {
+  grid-column: 1 / -1;
+}
+input[type='date'] {
+  min-height: 3rem;
+}
+#date-hint {
+  font-size: 0.94rem;
+  margin-top: 0.45rem;
 }
 .guest,
 .headers {

@@ -24,7 +24,8 @@ class ProjectStore {
         }
     }
 
-    record Project(String title, BigDecimal budget, List<Member> members, boolean closed, long version) {}
+    record Project(String title, BigDecimal budget, List<Member> members, boolean closed, long version,
+                   String exchangeDate) {}
 
     private final ObjectMapper json;
     private final Path file;

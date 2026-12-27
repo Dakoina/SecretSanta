@@ -9,7 +9,7 @@ Organiseer een cadeautjesronde voor familie of vrienden op je eigen server. Iede
 **Eén kring, vanaf drie personen.** De app schudt de namen en verbindt de laatste persoon weer met de eerste. Iedereen geeft en krijgt precies één cadeau. Niemand trekt zichzelf en geen twee deelnemers trekken elkaar. Op het feest kan wie een cadeau kreeg het volgende geven.
 
 - Het formulier begint met vijf personen en een aanpasbare richtprijs van **ongeveer € 20**. Een ludiek cadeau is altijd welkom.
-- Deelnemers hebben geen account nodig. Hun link werkt zeven dagen en mag binnen die termijn opnieuw worden geopend.
+- Deelnemers hebben geen account nodig. De links werken tot en met de dag van de cadeau-uitwisseling, ook als je ze opnieuw opent.
 - De organisator ziet wie een uitnodiging kreeg en kan een nieuwe link sturen zonder opnieuw te trekken.
 - De Nederlandse interface volgt automatisch de zonsopgang en zonsondergang in Brussel. Met de zon of maan kies je zelf een weergave. **Auto** hervat de automatische wissel. De browser onthoudt je keuze.
 - De sneeuw, kerstlichtjes, wuivende kerstman en rookpluimen kun je pauzeren. De site respecteert de voorkeur voor minder beweging en laadt de illustraties en lettertypes lokaal.
@@ -50,10 +50,12 @@ Meld je aan via **Trekking beheren** en kies bovenaan **Testmail**. Vul je eigen
 ## Een trekking starten
 
 1. Kies **Trekking beheren**, vul de sleutel in en kies **Verder**. Bij de eerste trekking opent het formulier meteen.
-2. Geef je trekking een naam en pas eventueel de richtprijs aan. Vul per deelnemer een herkenbare, unieke naam en een eigen e-mailadres in. Als je zelf meedoet, vul dan ook je eigen gegevens in.
+2. Geef je trekking een naam, kies de **datum van de cadeau-uitwisseling** en pas eventueel de richtprijs aan. Kies vandaag of een latere dag. Vul per deelnemer een herkenbare, unieke naam en een eigen e-mailadres in. Als je zelf meedoet, vul dan ook je eigen gegevens in.
 3. Kies **Deelnemer toevoegen** voor extra personen. Verwijder ongebruikte rijen met het prullenbakje. Kies **Gegevens controleren** en kijk alle adressen na.
-4. Bevestig met **Testtrekking starten** of **Lootjes trekken en mailen**. Vanaf dat moment liggen de deelnemers en adressen vast. De app bewaart de verdeling vóór de eerste mail vertrekt.
-5. Controleer de verzendstatus. Ontbreekt er een mail? Controleer ook de spamfolder. **Nieuwe link** stuurt hetzelfde lootje naar het oorspronkelijke adres. Bij een geslaagde verzending vervalt de oude link en beginnen er opnieuw zeven dagen.
+4. Controleer ook de datum en bevestig met **Testtrekking starten** of **Lootjes trekken en mailen**. Nu liggen de namen, adressen en datum vast. De app bewaart de verdeling en verstuurt de uitnodigingen meteen.
+5. Controleer de verzendstatus. Ontbreekt er een mail? Controleer ook de spamfolder. **Nieuwe link** stuurt hetzelfde lootje naar het oorspronkelijke adres. Bij een geslaagde verzending vervalt de oude link. De einddatum verandert niet.
+
+Alle persoonlijke links werken tot en met de gekozen feestdag om 23.59 uur Belgische tijd. Kies je 24 december, dan stopt de toegang op 25 december om middernacht in Brussel. Daarna kun je geen nieuwe links meer sturen. De organisator kan nog wel inloggen en de trekking afsluiten.
 
 ### Nog een editie organiseren
 
@@ -100,6 +102,12 @@ SANTA_ADMIN_KEY="$(cat data/beheersleutel.txt)" java -jar target/quarkus-app/qua
 ```
 
 De sleutel staat hier in `backend/data/beheersleutel.txt` en de voorbeeldmails in `backend/data/postvak/`. Stop met Ctrl+C. Zie ook de [frontendhandleiding](frontend/README.md) voor het apart starten van de Angular-ontwikkelserver.
+
+## Versies
+
+Onderaan de website staat het versienummer uit `frontend/package.json`. Zie het [wijzigingsoverzicht](CHANGELOG.md) en de [Git-tags](https://github.com/Dakoina/SecretSanta/tags). Elke versietag wijst naar de bijbehorende broncode. Instellingen en gegevens staan buiten Git.
+
+Voor een release verhoog je de versie in `backend/pom.xml` en in de frontend met `npm version <versie> --no-git-tag-version` in de map `frontend`. Werk het wijzigingsoverzicht bij, voer de tests en build uit en maak na de commit een geannoteerde tag van de vorm `vX.Y.Z`. Push de commit en de tag samen.
 
 ## Licentie
 

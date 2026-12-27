@@ -1,6 +1,6 @@
 import { Component, computed, inject, output, signal } from '@angular/core';
 import { form, FormField, required } from '@angular/forms/signals';
-import { SantaApi, Overview, Project, euros, problem } from '../santa-api';
+import { SantaApi, Overview, Project, formatGiftDate, euros, problem } from '../santa-api';
 import { DrawForm } from './draw-form/draw-form';
 import { TestMail } from './test-mail/test-mail';
 
@@ -19,6 +19,7 @@ export class Organizer {
     this.api.testMail(this.credentials().key.trim(), email);
   protected readonly overview = signal<Overview | undefined>(undefined);
   protected readonly price = computed(() => euros(this.overview()?.budget ?? 0));
+  protected readonly formatGiftDate = formatGiftDate;
   protected readonly busy = signal(false);
   protected readonly error = signal('');
   protected readonly confirmingClose = signal(false);

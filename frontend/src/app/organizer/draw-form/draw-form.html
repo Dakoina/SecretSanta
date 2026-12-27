@@ -4,6 +4,10 @@
     {{ model().title }} · {{ count() }} deelnemers · ongeveer <strong>{{ price() }}</strong> per
     cadeau
   </p>
+  <p>
+    Jullie wisselen de cadeaus uit op <strong>{{ formatGiftDate(model().exchangeDate) }}</strong>.
+    De links werken tot en met die dag om 23.59 uur (Belgische tijd).
+  </p>
   <ul>
     @for (guest of model().guests; track $index) {
       <li class="row">
@@ -12,11 +16,12 @@
     }
   </ul>
   <p>
-    Controleer de namen en adressen. Na de trekking kun je niemand meer toevoegen of verwijderen.
+    Controleer de datum, namen en adressen. Na de trekking kun je niemand meer toevoegen of
+    verwijderen.
     @if (preview()) {
       In de testmodus blijven de mails in het lokale postvak.
     } @else {
-      Iedereen krijgt automatisch een persoonlijke mail met een link die 7 dagen werkt.
+      Iedereen krijgt meteen na bevestiging een persoonlijke mail met een eigen link.
     }
   </p>
   <div class="row">
@@ -42,7 +47,18 @@
           ><span>€</span
           ><input inputmode="decimal" [formField]="fields.budget" placeholder="20" /></span
       ></label>
+      <label
+        >Datum van de cadeau-uitwisseling
+        <input
+          type="date"
+          [formField]="fields.exchangeDate"
+          [attr.min]="today"
+          max="9999-12-31"
+          aria-describedby="date-hint"
+        />
+      </label>
     </div>
+    <p id="date-hint">De links werken tot en met de gekozen dag om 23.59 uur (Belgische tijd).</p>
     <div class="row heading">
       <h2>Wie doet er mee?</h2>
       <span role="status">{{ count() }} deelnemers</span>

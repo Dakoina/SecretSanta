@@ -1,4 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
+import { version } from '../../package.json';
 import { Theme } from './theme';
 import { SantaApi } from './santa-api';
 import { Invitation } from './invitation/invitation';
@@ -21,6 +22,7 @@ import { FestiveScene } from './festive-scene/festive-scene';
   },
 })
 export class App {
+  protected readonly release = version;
   private readonly api = inject(SantaApi);
   protected readonly mode = signal<'checking' | 'preview' | 'live' | 'unknown'>('checking');
   protected readonly theme = inject(Theme);

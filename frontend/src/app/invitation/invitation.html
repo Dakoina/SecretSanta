@@ -2,12 +2,22 @@
   <div class="toolbar">
     <strong class="brand">Secret <em>Santa</em></strong>
     <div class="row">
-      <app-draw-info class="compact" /><button class="link" (click)="leave.emit()">Afmelden</button>
+      <app-draw-info class="compact" [exchangeDate]="ticket()?.exchangeDate" /><button
+        class="link"
+        (click)="leave.emit()"
+      >
+        Afmelden
+      </button>
     </div>
   </div>
   @if (ticket(); as t) {
     <header>
-      <p class="eyebrow">{{ t.title }}</p>
+      <p class="eyebrow">
+        {{ t.title }}
+        @if (t.exchangeDate) {
+          · {{ formatGiftDate(t.exchangeDate) }}
+        }
+      </p>
       <p>Dag {{ t.name }}, jij bent de Secret Santa van</p>
       <h1>{{ t.recipient }}</h1>
       <p>
@@ -50,12 +60,18 @@
       </div>
     </form>
     <p role="status" class="success">{{ changed() ? '' : feedback() }}</p>
-    <p class="expiry">Je link werkt tot {{ until() }} (Belgische tijd).</p>
+    <p class="expiry">
+      @if (t.exchangeDate) {
+        Je link werkt tot en met {{ formatGiftDate(t.exchangeDate) }} om 23.59 uur (Belgische tijd).
+      } @else {
+        Je link werkt tot {{ until() }} (Belgische tijd).
+      }
+    </p>
   } @else if (invalid()) {
     <h1>Deze link werkt niet meer</h1>
     <p>
-      Open de meest recente mail. Is die ouder dan 7 dagen? Vraag de organisator om een nieuwe link.
-      Je lootje blijft hetzelfde.
+      Open de meest recente mail. Tot en met de dag van de cadeau-uitwisseling kun je de organisator
+      om een nieuwe link vragen.
     </p>
   } @else if (busy()) {
     <h1>Je lootje openen…</h1>

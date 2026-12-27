@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { App } from './app';
+import { version } from '../../package.json';
 import { provideHttpClientTesting, HttpTestingController } from '@angular/common/http/testing';
 
 describe('Secret Santa', () => {
@@ -12,6 +13,7 @@ describe('Secret Santa', () => {
     TestBed.inject(HttpTestingController).expectOne('/api/mode').flush({ preview: false });
     await fixture.whenStable();
     expect(fixture.nativeElement.querySelector('.mode')).toBeNull();
+    expect(fixture.nativeElement.querySelector('footer small')?.textContent).toBe('v' + version);
   });
 
   it('warns if the delivery mode cannot be read', async () => {

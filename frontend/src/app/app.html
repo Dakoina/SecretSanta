@@ -30,12 +30,17 @@
   }
 </main>
 <footer>
-  <a href="https://oaklore.be/" target="_blank" rel="noopener noreferrer">
-    <svg aria-hidden="true" viewBox="0 0 24 24">
-      <path d="M5 10c0 7 2 9 7 12 5-3 7-5 7-12M3 10c0-7 18-7 18 0v1H3zM12 5c0-2 2-3 4-3M8 14l1 2" />
-    </svg>
-    oaklore.be
-  </a>
+  <div class="signature">
+    <a href="https://oaklore.be/" target="_blank" rel="noopener noreferrer">
+      <svg aria-hidden="true" viewBox="0 0 24 24">
+        <path
+          d="M5 10c0 7 2 9 7 12 5-3 7-5 7-12M3 10c0-7 18-7 18 0v1H3zM12 5c0-2 2-3 4-3M8 14l1 2"
+        />
+      </svg>
+      oaklore.be
+    </a>
+    <small title="Versie van Secret Santa">v{{ release }}</small>
+  </div>
   <div class="controls" role="group" aria-label="Weergave">
     <button
       type="button"

@@ -3,8 +3,10 @@ import { Service, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
 export type Guest = { name: string; email: string };
-export type Project = { title: string; budget: number; guests: Guest[] };
+export type Project = { title: string; budget: number; guests: Guest[]; exchangeDate: string };
 export type Overview = {
+  exchangeDate: string | null;
+  expired: boolean;
   version: number;
   preview: boolean;
   started: boolean;
@@ -14,6 +16,7 @@ export type Overview = {
   deliveries: (Guest & { sent: boolean; expires: number })[];
 };
 export type Ticket = {
+  exchangeDate: string | null;
   title: string;
   budget: number;
   name: string;
@@ -22,6 +25,22 @@ export type Ticket = {
   recipientWishes: string;
   expires: number;
 };
+
+export function formatGiftDate(iso: string) {
+  return new Intl.DateTimeFormat('nl-BE', {
+    dateStyle: 'long',
+    timeZone: 'Europe/Brussels',
+  }).format(new Date(iso + 'T12:00:00Z'));
+}
+
+export function todayInBrussels() {
+  return new Intl.DateTimeFormat('sv-SE', {
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    timeZone: 'Europe/Brussels',
+  }).format(new Date());
+}
 
 export function euros(amount: number) {
   return new Intl.NumberFormat('nl-BE', {
@@ -36,6 +55,7 @@ export function deadline(timestamp: number) {
     timeZone: 'Europe/Brussels',
     day: 'numeric',
     month: 'long',
+    year: 'numeric',
     hour: '2-digit',
     minute: '2-digit',
   }).format(timestamp);

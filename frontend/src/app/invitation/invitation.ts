@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { form, FormField, maxLength } from '@angular/forms/signals';
-import { SantaApi, Ticket, deadline, euros, problem } from '../santa-api';
+import { SantaApi, Ticket, deadline, formatGiftDate, euros, problem } from '../santa-api';
 import { DrawInfo } from '../draw-info/draw-info';
 
 @Component({
@@ -33,6 +33,7 @@ export class Invitation implements OnInit {
   protected readonly feedback = signal('');
   protected readonly price = computed(() => euros(this.ticket()?.budget ?? 0));
   protected readonly until = computed(() => deadline(this.ticket()?.expires ?? 0));
+  protected readonly formatGiftDate = formatGiftDate;
   protected readonly changed = computed(() => this.ticket()?.wishes !== this.draft().wishes);
 
   ngOnInit() {
@@ -50,16 +51,8 @@ export class Invitation implements OnInit {
         ? await this.api.save(this.token(), this.draft().wishes)
         : await this.api.ticket(this.token());
       if (this.lifetime.destroyed) return;
-      if (first) {
-        const timer = setTimeout(
-          () => {
-            this.ticket.set(undefined);
-            this.invalid.set(true);
-          },
-          Math.max(0, result.expires - Date.now()),
-        );
-        this.lifetime.onDestroy(() => clearTimeout(timer));
-      }
+      if (first) this.scheduleExpiry(result.expires);
+      if (this.invalid()) return;
       if (first || save || !this.changed()) this.draft.set({ wishes: result.wishes });
       this.ticket.set(result);
       if (save)
@@ -74,5 +67,21 @@ export class Invitation implements OnInit {
     } finally {
       this.busy.set(false);
     }
+  }
+
+  private scheduleExpiry(expires: number) {
+    // Browser timers overflow after about 24.9 days. Recheck the deadline in shorter steps.
+    let timer: ReturnType<typeof setTimeout>;
+    const check = () => {
+      const remaining = expires - Date.now();
+      if (remaining > 0) {
+        timer = setTimeout(check, Math.min(remaining, 7 * 24 * 60 * 60 * 1000));
+      } else {
+        this.ticket.set(undefined);
+        this.invalid.set(true);
+      }
+    };
+    check();
+    this.lifetime.onDestroy(() => clearTimeout(timer));
   }
 }

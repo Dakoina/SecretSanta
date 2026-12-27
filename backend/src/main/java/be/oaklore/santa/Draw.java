@@ -17,9 +17,9 @@ final class Draw {
         "[a-z0-9_+%-]+(?:[.'][a-z0-9_+%-]+)*@[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)*\\.[a-z]{2,63}");
 
     record Guest(String name, String email) {}
-    record Request(String title, BigDecimal budget, List<Guest> guests) {}
+    record Request(String title, BigDecimal budget, List<Guest> guests, String exchangeDate) {}
 
-    static Request validate(Request input) {
+    static Request validate(Request input, java.time.Clock clock) {
         if (input == null || input.guests() == null || input.guests().size() < MIN_GUESTS)
             throw new IllegalArgumentException("Voor één kring zijn minstens drie deelnemers nodig.");
         String title = label(input.title(), 60);
@@ -27,6 +27,8 @@ final class Draw {
         if (budget == null || budget.signum() <= 0 || budget.scale() > 2 || budget.scale() < 0
                 || budget.compareTo(BigDecimal.valueOf(9999)) > 0)
             throw new IllegalArgumentException("Kies een richtprijs tussen € 0,01 en € 9.999 met maximaal twee decimalen.");
+
+        GiftDate.validate(input.exchangeDate(), clock);
 
         var guests = new ArrayList<Guest>();
         var names = new HashSet<String>();
@@ -44,7 +46,7 @@ final class Draw {
                 throw new IllegalArgumentException("Iedere deelnemer heeft een eigen e-mailadres nodig.");
             guests.add(new Guest(name, email));
         }
-        return new Request(title, budget, List.copyOf(guests));
+        return new Request(title, budget, List.copyOf(guests), input.exchangeDate());
     }
 
     static String address(String value) {
