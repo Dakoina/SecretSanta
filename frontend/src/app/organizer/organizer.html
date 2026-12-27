@@ -1,0 +1,105 @@
+<article class="paper" [class.compact]="!overview() || (overview()?.closed && !preparingNext())">
+  <div class="toolbar">
+    <strong class="brand">Secret <em>Santa</em></strong>
+    <button class="link" (click)="leave.emit()" [disabled]="busy()">
+      {{ overview() ? 'Afmelden' : 'Terug' }}
+    </button>
+  </div>
+  @if (overview(); as data) {
+    @if (data.closed && !preparingNext()) {
+      <h1>Het zit erop!</h1>
+      <p>
+        Alle persoonlijke links zijn vervallen. De namen, e-mailadressen, wensen en lootjes zijn uit
+        de trekking verwijderd.
+      </p>
+      <button class="primary next" type="button" (click)="preparingNext.set(true)">
+        Nieuwe trekking
+      </button>
+    } @else {
+      @if (data.preview) {
+        <aside>Testmodus · De mails komen in het lokale postvak. Er wordt niets verstuurd.</aside>
+      }
+      @if (!data.started || data.closed) {
+        <app-draw-form
+          [busy]="busy()"
+          [preview]="data.preview"
+          (start)="start($event, data.version)"
+        />
+      } @else if (confirmingClose()) {
+        <h1>Trekking afsluiten?</h1>
+        <p>
+          Alle links stoppen meteen met werken. De namen, adressen, wensen en lootjes verdwijnen
+          voorgoed uit de app. Bestaande mails blijven bewaard in de postvakken.
+        </p>
+        <div class="row">
+          <button class="secondary" [disabled]="busy()" (click)="confirmingClose.set(false)">
+            Annuleren
+          </button>
+          <button class="primary danger" [disabled]="busy()" (click)="close(data.version)">
+            Definitief afsluiten
+          </button>
+        </div>
+      } @else {
+        <h1>{{ data.title }}</h1>
+        <p>
+          De lootjes zijn getrokken. Richtprijs <strong>ongeveer {{ price() }}</strong
+          >.
+        </p>
+        <h2>
+          {{ sent() }} van de {{ data.deliveries.length }} mails
+          {{ data.preview ? 'klaargezet' : 'verstuurd' }}
+        </h2>
+        <p>Een nieuwe link werkt 7 dagen en vervangt de vorige. Het lootje blijft hetzelfde.</p>
+        <ul>
+          @for (person of data.deliveries; track person.email; let i = $index) {
+            <li class="row">
+              <div>
+                <strong>{{ person.name }}</strong><small>{{ person.email }}</small>
+              </div>
+              <span [class.failed]="!person.sent">{{
+                person.sent ? (data.preview ? 'Klaar' : 'Verstuurd') : 'Niet verstuurd'
+              }}</span>
+              <button
+                type="button"
+                class="link"
+                [disabled]="busy()"
+                (click)="resend(i, data.version)"
+                [attr.aria-label]="'Nieuwe link voor ' + person.name"
+              >
+                Nieuwe link
+              </button>
+            </li>
+          }
+        </ul>
+        <p class="success" role="status">{{ busy() ? 'Mail klaarmaken…' : note() }}</p>
+        <p>Een nieuwe trekking kan pas nadat je deze definitief hebt afgesloten.</p>
+        <button class="link close" (click)="confirmingClose.set(true)" [disabled]="busy()">
+          Trekking afsluiten
+        </button>
+      }
+    }
+  } @else {
+    <h1>Trekking beheren</h1>
+    <p>Met je beheersleutel kun je de trekking starten en persoonlijke links opnieuw sturen.</p>
+    <form (submit)="$event.preventDefault(); login()">
+      <label for="key">Beheersleutel</label>
+      <input id="key" type="password" autocomplete="current-password" [formField]="loginForm.key" />
+      <button class="primary" [disabled]="busy()">{{ busy() ? 'Even geduld…' : 'Verder' }}</button>
+    </form>
+    <details>
+      <summary>Waar vind ik mijn beheersleutel?</summary>
+      <p>
+        Vraag de sleutel privé aan wie de site heeft geïnstalleerd. Deelnemers hebben genoeg aan de
+        link in hun mail.
+      </p>
+      <p>
+        Zelf geïnstalleerd? Kopieer in <code>.env</code> de waarde achter
+        <code>SANTA_ADMIN_KEY=</code>. Voor de Windows-demo vind je de sleutel in
+        <code>.local/demo/beheersleutel.txt</code>.
+      </p>
+    </details>
+  }
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  }
+</article>

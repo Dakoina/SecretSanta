@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 460 282">
+<defs>
+ <linearGradient id="coat" x1="0" x2=".28" y1="0" y2="1"><stop stop-color="#f35340"/><stop offset="1" stop-color="#c62b2b"/></linearGradient>
+ <linearGradient id="beard" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#fffef9"/><stop offset="1" stop-color="#f0ddba"/></linearGradient>
+ <linearGradient id="box" x2=".7" y2="1"><stop stop-color="#237060"/><stop offset="1" stop-color="#0c4239"/></linearGradient>
+ <pattern id="dots" width="17" height="15" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.6" fill="#ecb34b"/><circle cx="12" cy="11" r="1.6" fill="#ffe49a"/></pattern>
+ <g id="spark" fill="#eaa52e"><path d="M0-15Q2-2 11 0Q2 2 0 15Q-2 2-11 0Q-2-2 0-15"/></g>
+ <g id="sprig" fill="none" stroke="#185747" stroke-linecap="round">
+ <path d="M0 0Q-20-36-55-82" stroke-width="3"/>
+ <path d="M-9-16l-24-9m20 1-29-12m26 5-27-12m22 6-29-14m23 6-27-15m22 9-28-14m23 7-22-12m15 4-18-12M-10-19l2-26m-8 17 2-28m-7 19 1-27m-6 19-1-26m-6 16-2-21m-5 12-3-18m-3 10-5-13" stroke-width="3.6"/>
+ </g>
+ <g id="leaves">
+  <use xlink:href="#sprig" transform="translate(137 236) rotate(-21) scale(1.09)"/>
+  <use xlink:href="#sprig" transform="translate(144 229) rotate(9) scale(.98)"/>
+  <path fill="#427957" d="M153 241Q126 203 112 202Q113 223 73 224Q90 234 75 250Q96 240 110 259Q122 241 153 241Z"/>
+  <path fill="#165442" d="M145 240Q106 220 81 226Q99 234 102 244Q117 231 145 240"/>
+  <g fill="#e54933"><circle cx="103" cy="217" r="8"/><circle cx="89" cy="222" r="6"/><circle cx="101" cy="231" r="7"/></g>
+  <path stroke="#ffb16d" stroke-linecap="round" stroke-width="3" d="M99 215l2-2m-15 8 2-1m9 10 2-2"/>
+ </g>
+ <g id="eye"><path d="M-12-15q9-9 18-3" stroke="#fff9ed" stroke-width="7" stroke-linecap="round" fill="none"/><ellipse rx="5.6" ry="7.5" fill="#492d26"/><circle cx="2" cy="-2" r="1.7" fill="#fffdf8"/></g>
+</defs>
+<ellipse cx="227" cy="254" rx="149" ry="10" fill="#dbb575" opacity=".27"/>
+<g>
+ <use xlink:href="#spark" transform="translate(89 95) scale(1.2)"/><use xlink:href="#spark" transform="translate(122 55) scale(.65)"/>
+ <use xlink:href="#spark" transform="translate(378 114)"/><use xlink:href="#spark" transform="translate(403 189) scale(.65)"/>
+ <use xlink:href="#spark" transform="translate(346 39) scale(.75)"/><use xlink:href="#spark" transform="translate(45 157) scale(.7)"/>
+ <g fill="#e7ac3e"><circle cx="55" cy="119" r="3"/><circle cx="144" cy="31" r="3"/><circle cx="109" cy="121" r="3"/><circle cx="395" cy="69" r="3"/><circle cx="409" cy="140" r="3"/><circle cx="45" cy="220" r="3"/></g>
+ <path stroke="#e78554" stroke-width="4" stroke-linecap="round" d="M115 154l-13-14m23 4-3-11m-20 29-19-7m269-4 14-13m-4 27 21-7" />
+</g>
+<use xlink:href="#leaves"/><use xlink:href="#leaves" transform="translate(463 0) scale(-1 1)"/>
+<!-- The coat and cap -->
+<path fill="url(#coat)" d="M143 255c-57-30-14-91 46-110h87c65 18 105 93 45 110Z"/>
+<path fill="#9d2827" d="M157 242q-17-25 4-47l139-9q29 23 10 58Z"/>
+<g transform="rotate(-5 228 121)">
+ <path fill="url(#coat)" d="M146 98Q157 28 230 14Q298-2 329 74L302 84L281 65L300 103Z"/>
+ <path fill="#aa2625" d="M298 89q-4-38-31-54 25 7 39 36l-9-4q12 11 16 21Z"/>
+ <path fill="none" stroke="#fa8064" stroke-linecap="round" stroke-width="5" d="M170 58q19-25 57-34m10-2 6-1"/>
+ <path d="M313 67q4-11 15-6 13-4 16 9 13 6 6 18 1 11-11 13-9 9-19 0-14 3-14-11-9-13 7-23Z" fill="url(#beard)" stroke="#d7b889" stroke-width="1.5"/>
+ <!-- Beard -->
+ <path d="M150 103Q127 113 140 138Q126 156 144 168Q139 192 161 197Q165 217 188 214Q204 237 233 224Q259 236 278 213Q302 215 302 194Q323 188 314 165Q329 148 311 137Q320 107 294 101Z" fill="url(#beard)" stroke="#d5b987" stroke-width="1.6"/>
+ <ellipse cx="226" cy="125" rx="72" ry="49" fill="#fcb889"/>
+ <ellipse cx="179" cy="138" rx="18" ry="12" fill="#fa7967"/><ellipse cx="272" cy="138" rx="18" ry="12" fill="#fa7967"/>
+ <path stroke="#ffdab0" stroke-width="3" stroke-linecap="round" d="M169 137l3-4m3 5 3-4m91 5 3-4m3 5 3-4"/>
+ <use xlink:href="#eye" x="195" y="123"/><use xlink:href="#eye" transform="translate(257 123) scale(-1 1)"/>
+ <path fill="#612c23" d="M206 155q21-14 38-1c-1 35-33 33-38 1"/>
+ <path fill="#e9564b" d="M215 174q10-12 22-1-10 14-22 1"/>
+ <path d="M226 156c-12 24-62 24-68-5 25 13 29-23 68-10 38-13 42 23 68 10-7 29-56 29-68 5Z" fill="#fffcf4" stroke="#e4c49e" stroke-width="1.6"/>
+ <ellipse cx="226" cy="142" rx="18" ry="12.5" fill="#e76249"/><ellipse cx="226" cy="139" rx="17" ry="11" fill="#fb8265"/>
+ <path stroke="#ffc49b" stroke-width="4" stroke-linecap="round" d="M217 137q2-4 9-4"/>
+ <path d="M145 107Q132 83 155 79Q160 65 175 70Q188 57 202 63Q218 53 234 62Q248 54 262 66Q277 59 288 74Q310 73 309 94Q308 116 288 109Q277 115 264 104Q249 109 236 100Q221 108 208 101Q190 109 181 104Q156 121 145 107Z" fill="url(#beard)" stroke="#d7b889" stroke-width="1.5"/>
+ <path d="M154 93q-2-9 13-9m8-3 8-3M153 162q3 10 12 11m126 6 6-6" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+</g>
+<!-- Wrapped gift -->
+<path d="M171 208h121v63H171z" fill="url(#box)"/><path d="M171 208h121v63H171z" fill="url(#dots)"/>
+<path fill="#103f33" d="M171 220h121v9H171z"/>
+<rect fill="#328067" x="164" y="204" width="135" height="19" rx="4"/>
+<path fill="#e99627" d="M220 206h23v65h-23z"/>
+<path fill="#ffcf60" d="M222 205h15v66h-15z"/>
+<path d="M230 204c-51 8-46-34-22-24 13 6 20 24 23 24 17-44 51-23 33-6-6 6-21 7-34 6Z" fill="#ffbf3f" stroke="#cd7524" stroke-width="1.8"/>
+<path fill="#c16123" d="M222 201q-27 1-23-11 5-9 23 11m18 0q28 1 23-11-5-9-23 11"/>
+<rect width="17" height="14" rx="5" x="222" y="193" fill="#ffda66"/>
+<!-- Mittens -->
+<defs><g id="glove"><rect x="131" y="214" width="28" height="40" rx="12" fill="url(#beard)" transform="rotate(-21 145 234)"/>
+<path d="M151 242q-17-14-2-35 2-22 16-16 7 4 2 14c35-8 32 47-16 37" fill="#d83930" stroke="#9e2523" stroke-width="2"/>
+<path d="M155 204q0-9 5-7m9 15 8 2" fill="none" stroke="#f7735a" stroke-linecap="round" stroke-width="4"/></g></defs>
+<use xlink:href="#glove" transform="translate(462 0) scale(-1 1)"/>
+</svg>

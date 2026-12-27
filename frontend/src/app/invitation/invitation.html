@@ -1,0 +1,69 @@
+<article class="paper">
+  <div class="toolbar">
+    <strong class="brand">Secret <em>Santa</em></strong>
+    <div class="row">
+      <app-draw-info class="compact" /><button class="link" (click)="leave.emit()">Afmelden</button>
+    </div>
+  </div>
+  @if (ticket(); as t) {
+    <header>
+      <p class="eyebrow">{{ t.title }}</p>
+      <p>Dag {{ t.name }}, jij bent de Secret Santa van</p>
+      <h1>{{ t.recipient }}</h1>
+      <p>
+        We mikken op <strong>ongeveer {{ price() }}</strong
+        >.<br />Een ludiek cadeau is altijd welkom!
+      </p>
+    </header>
+    <section>
+      <div class="row">
+        <h2>Wensen van {{ t.recipient }}</h2>
+        <button class="link" (click)="load()" [disabled]="busy()">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M21 5v6h-6M3 19v-6h6M21 11a9 9 0 0 0-16-5M3 13a9 9 0 0 0 16 5" /></svg
+          >Vernieuwen
+        </button>
+      </div>
+      @if (t.recipientWishes) {
+        <p class="wishes">{{ t.recipientWishes }}</p>
+      } @else {
+        <p>Dit lijstje is nog leeg. Kijk later nog eens via dezelfde link.</p>
+      }
+    </section>
+    <form (submit)="$event.preventDefault(); load(true)">
+      <h2><label for="wishes">Mijn verlanglijstje</label></h2>
+      <p id="privacy">Je deelt dit lijstje met degene die jouw naam heeft getrokken.</p>
+      <fieldset [disabled]="busy()">
+        <textarea
+          id="wishes"
+          rows="4"
+          [formField]="fields.wishes"
+          aria-describedby="privacy"
+          placeholder="Waar word je blij van? Denk aan een hobby, je favoriete snoep of iets geks…"
+        ></textarea>
+      </fieldset>
+      <div class="row">
+        <button class="primary" type="submit" [disabled]="!changed() || busy()">
+          {{ busy() ? 'Even geduld…' : 'Wensen bewaren' }}
+        </button>
+        <small>{{ draft().wishes.length }} / 1000</small>
+      </div>
+    </form>
+    <p role="status" class="success">{{ changed() ? '' : feedback() }}</p>
+    <p class="expiry">Je link werkt tot {{ until() }} (Belgische tijd).</p>
+  } @else if (invalid()) {
+    <h1>Deze link werkt niet meer</h1>
+    <p>
+      Open de meest recente mail. Is die ouder dan 7 dagen? Vraag de organisator om een nieuwe link.
+      Je lootje blijft hetzelfde.
+    </p>
+  } @else if (busy()) {
+    <h1>Je lootje openen…</h1>
+  } @else {
+    <h1>Even geen verbinding</h1>
+    <button class="primary" (click)="load()">Opnieuw proberen</button>
+  }
+  @if (error() && !invalid()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  }
+</article>

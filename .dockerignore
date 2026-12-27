@@ -1,0 +1,9 @@
+**
+!LICENSE
+!backend/pom.xml
+!backend/src/**
+!frontend/angular.json
+!frontend/package*.json
+!frontend/tsconfig*.json
+!frontend/public/**
+!frontend/src/**

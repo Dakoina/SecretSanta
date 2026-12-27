@@ -1,0 +1,31 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    user: "${APP_UID:-1000}:${APP_GID:-1000}"
+    mem_limit: 384m
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    tmpfs:
+      - /tmp:size=32m,mode=1777
+    volumes:
+      - ./data:/state
+    ports:
+      - "127.0.0.1:${SANTA_PORT:-8381}:8381"
+    environment:
+      QUARKUS_HTTP_HOST: "0.0.0.0"
+      QUARKUS_HTTP_PORT: "8381"
+      SANTA_DATA: /state
+      SANTA_ORIGIN: "${SANTA_ORIGIN:-http://127.0.0.1:${SANTA_PORT:-8381}}"
+      SANTA_ADMIN_KEY: "${SANTA_ADMIN_KEY:?Maak eerst een privésleutel in .env aan}"
+      SANTA_DELIVERY: "${SANTA_DELIVERY:-preview}"
+      SANTA_SMTP_FROM: "${SANTA_SMTP_FROM:-santa@example.invalid}"
+      SANTA_SMTP_HOST: "${SANTA_SMTP_HOST:-smtp.gmail.com}"
+      SANTA_SMTP_PORT: "${SANTA_SMTP_PORT:-587}"
+      SANTA_SMTP_USER: "${SANTA_SMTP_USER:-}"
+      SANTA_SMTP_PASSWORD: "${SANTA_SMTP_PASSWORD:-}"
+    logging:
+      options:
+        max-size: "2m"
+        max-file: "2"

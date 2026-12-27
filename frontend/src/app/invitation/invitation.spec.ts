@@ -1,0 +1,58 @@
+import { TestBed } from '@angular/core/testing';
+import { HttpErrorResponse } from '@angular/common/http';
+import { SantaApi } from '../santa-api';
+import { Invitation } from './invitation';
+
+const ticket = {
+  title: 'Samen',
+  name: 'Lies',
+  recipient: 'Jan',
+  wishes: 'Boek',
+  recipientWishes: '',
+  budget: 25,
+  expires: Date.now() + 600000,
+};
+
+describe('Invitation', () => {
+  async function render(api: Partial<SantaApi>) {
+    TestBed.configureTestingModule({ providers: [{ provide: SantaApi, useValue: api }] });
+    const fixture = TestBed.createComponent(Invitation);
+    fixture.componentRef.setInput('token', 'example');
+    await fixture.whenStable();
+    return fixture;
+  }
+
+  it('edits only your own wishes and refreshes the other list safely', async () => {
+    const save = vi.fn().mockResolvedValue({ ...ticket, wishes: 'Een pet' });
+    const fixture = await render({
+      ticket: vi
+        .fn()
+        .mockResolvedValueOnce(ticket)
+        .mockResolvedValueOnce({ ...ticket, recipientWishes: 'Een tas' }),
+      save,
+    });
+    const page: HTMLElement = fixture.nativeElement;
+    expect(page.querySelector('h1')?.textContent).toBe('Jan');
+    const field = page.querySelector('textarea')!;
+    expect(field.value).toBe('Boek');
+    field.value = 'Een pet';
+    field.dispatchEvent(new Event('input'));
+    await fixture.whenStable();
+    page.querySelector<HTMLButtonElement>('section button')!.click();
+    await fixture.whenStable();
+    expect(page.textContent).toContain('Een tas');
+    expect(field.value).toBe('Een pet');
+    page.querySelector<HTMLButtonElement>('form button')!.click();
+    await fixture.whenStable();
+    expect(save).toHaveBeenCalledWith('example', 'Een pet');
+    expect(page.textContent).toContain('Je wensen zijn bewaard');
+  });
+
+  it('offers no edit option for an expired link', async () => {
+    const fixture = await render({
+      ticket: vi.fn().mockRejectedValue(new HttpErrorResponse({ status: 401 })),
+    });
+    expect(fixture.nativeElement.textContent).toContain('Deze link werkt niet meer');
+    expect(fixture.nativeElement.querySelector('textarea')).toBeNull();
+  });
+});

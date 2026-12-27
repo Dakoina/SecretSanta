@@ -1,0 +1,320 @@
+@font-face {
+  font-family: Fraunces;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/fraunces/files/fraunces-latin-full-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: Fraunces;
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+  src: url('@fontsource-variable/fraunces/files/fraunces-latin-full-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: Nunito;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url('@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2') format('woff2');
+}
+:root {
+  --pine: #123f36;
+  --berry: #bd302b;
+  --text: #324e46;
+  --paper: #fffcf4;
+  --rule: #e4dbca;
+  color: var(--text);
+  font:
+    600 100%/1.5 Nunito,
+    sans-serif;
+  background: #fff7e6;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+}
+h1,
+h2,
+.brand {
+  color: var(--pine);
+  font:
+    740 2.45rem/1.08 Fraunces,
+    Georgia,
+    serif;
+  font-variation-settings: 'SOFT' 55;
+  letter-spacing: -0.029em;
+  text-wrap: balance;
+}
+em {
+  color: var(--berry);
+}
+h2 {
+  font-size: 1.48rem;
+  margin-top: 1.35rem;
+  margin-bottom: 0.6rem;
+  letter-spacing: -0.03em;
+}
+h1 + p,
+p + p {
+  margin-top: 0.75rem;
+}
+strong,
+label {
+  font-weight: 850;
+  color: var(--pine);
+}
+input,
+textarea,
+button {
+  font: inherit;
+  color: inherit;
+}
+svg {
+  width: 1.28em;
+  height: 1.28em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  display: inline-flex;
+  gap: 0.55rem;
+  justify-content: center;
+  align-items: center;
+  font-weight: 800;
+  border-radius: 100px;
+  min-height: 44px;
+  padding: 0;
+  transition:
+    background-color 0.18s,
+    transform 0.18s,
+    box-shadow 0.18s;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.68;
+}
+details {
+  margin-top: 1rem;
+  border-top: 1px dashed var(--rule);
+  overflow-wrap: anywhere;
+}
+summary {
+  padding-block: 0.7rem;
+  color: var(--action, #155649);
+  cursor: pointer;
+  font-weight: 850;
+  min-height: 44px;
+}
+summary:hover {
+  color: var(--berry);
+}
+summary:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--focus, #197167);
+  outline-offset: 3px;
+}
+.primary,
+.secondary {
+  font-size: 1.04rem;
+  padding: 0.82rem 1.6rem;
+  line-height: 1.3;
+}
+.primary {
+  background: var(--button, var(--pine));
+  color: white;
+  box-shadow:
+    0 4px 0 #092e27,
+    0 8px 16px #163c3620;
+}
+.primary:enabled:hover {
+  background: var(--button-hover, #1b594b);
+  transform: translateY(-2px);
+}
+.primary:enabled:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #092e27;
+}
+.secondary {
+  border: 1px solid #72938a;
+  color: var(--pine);
+}
+.secondary:hover {
+  background: var(--inset, #e8f3ec);
+}
+.link {
+  font-size: 0.94rem;
+  color: var(--action, #155649);
+  border-radius: 6px;
+  text-decoration: underline;
+  text-underline-offset: 0.24rem;
+  text-decoration-thickness: 1px;
+}
+.link:hover {
+  color: var(--berry);
+}
+.paper {
+  background: var(--paper);
+  padding: 1.5rem clamp(1.25rem, 5vw, 2.8rem) 2.25rem;
+  box-shadow:
+    0 2px 2px #c39b7330,
+    0 10px 40px #24473c1c;
+  border: 1px solid var(--outline, #e8d8bf);
+  border-radius: 26px;
+  overflow-wrap: anywhere;
+}
+.toolbar,
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.toolbar {
+  padding-bottom: 0.72rem;
+  margin-bottom: 1.45rem;
+  border-bottom: 1px dashed var(--rule);
+}
+.brand {
+  font-size: 1.42rem;
+  font-weight: 780;
+}
+form {
+  margin-top: 1.3rem;
+}
+fieldset {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+input,
+textarea {
+  border-radius: 11px;
+  background: var(--field, #fff);
+  padding: 0.62rem 0.8rem;
+  width: 100%;
+  min-width: 0;
+  display: block;
+  border: 1px solid #81978e;
+  color: var(--ink, #183e35);
+  font-weight: 600;
+}
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted, #66776f);
+  opacity: 1;
+}
+label input {
+  margin-top: 0.35rem;
+}
+input.ng-invalid.ng-touched {
+  border-color: var(--berry);
+}
+ul {
+  padding: 0;
+  list-style: none;
+  margin-block: 1rem;
+}
+li {
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.success {
+  color: var(--ok, #126044);
+  font-weight: 800;
+}
+.error {
+  color: var(--berry);
+  font-weight: 800;
+  margin-top: 0.8rem;
+}
+@media (max-width: 540px) {
+  h1 {
+    font-size: 2rem;
+  }
+  .paper {
+    padding-top: 0.85rem;
+    border-radius: 20px;
+  }
+  .toolbar {
+    margin-bottom: 1.2rem;
+  }
+  .primary,
+  .secondary {
+    padding-inline: 1.15rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+:root:has(app-root.night) {
+  background-color: #173754;
+}
+app-root.night {
+  color-scheme: dark;
+  background-color: #173754;
+  color: var(--text);
+  --pine: #fff3da;
+  --text: #e5eef7;
+  --muted: #c4d9ea;
+  --ink: #f5fafc;
+  --berry: #ff9185;
+  --paper: #152b43;
+  --field: #0c2036;
+  --outline: #68899e;
+  --rule: #435c75;
+  --button: #157160;
+  --button-hover: #1b7665;
+  --focus: #ffcf74;
+  --ok: #8cebc3;
+  --action: #a4e8d5;
+  --inset: #233f56;
+  --remove-hover: #4a2d3d;
+  --sky: radial-gradient(ellipse at 50% 70%, #234667 2%, #152e50 47%, #091832 100%);
+  --moon: block;
+  --wire: #80928c;
+  --snowcap: #c3dbf3;
+  --horizon: #243f67;
+  --ridge: #335573;
+  --ridge-dark: #233963;
+  --forest: #1a3b54;
+  --forest-deep: #152b48;
+  --pines: #114157;
+  --evergreen: #0b2f3e;
+  --fir: #082033;
+  --snow-far: #6587b0;
+  --snow-shadow: #5578a1;
+  --snow-near: #8fafd5;
+  --wall: #702933;
+  --gable: #ac4133;
+  --lamp: #ffde72;
+  --glow: 0.85;
+  --smoke: #c4d8ec;
+}
+app-root.night .paper {
+  box-shadow: 0 15px 42px #050d2059;
+}
+app-root.night .controls .auto[aria-pressed='true']:hover {
+  color: #152b43;
+  background: #ffd48f;
+}

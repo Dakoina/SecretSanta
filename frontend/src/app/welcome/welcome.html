@@ -1,0 +1,51 @@
+<div class="santa" aria-hidden="true">
+  <img ngSrc="santa.svg" width="460" height="282" priority alt="" />
+  <svg viewBox="0 0 460 282" class="arm">
+    <g class="sleeve">
+      <path fill="#ba2b28" d="M154 236Q140 266 118 241L95 211L128 192Z" />
+      <path fill="#e54836" d="M146 229Q136 253 120 235L97 209L124 193Z" />
+      <g class="mitten">
+        <path
+          fill="#da392c"
+          stroke="#a62824"
+          d="M101 208C96 195 76 185 80 165C83 147 104 146 111 161L116 174Q124 158 132 169Q136 177 127 191L124 201Z"
+        />
+        <path stroke="#ff8465" stroke-width="4" d="M87 169Q87 162 95 159" />
+        <path stroke="#ffe0a2" stroke-width="2.3" d="M103 172l5 14m-14-4 18-6m-15-3 15 11" />
+        <rect
+          x="91"
+          y="195"
+          width="48"
+          height="21"
+          rx="10"
+          fill="#fffae9"
+          stroke="#dabd93"
+          transform="rotate(-23 115 205)"
+        />
+      </g>
+    </g>
+  </svg>
+</div>
+<h1>Secret <em>Santa</em></h1>
+<p class="intro">
+  Trek lootjes, deel je wensen en verras elkaar<br class="wide" />
+  met een origineel cadeau.
+</p>
+<div class="actions">
+  <button type="button" class="primary" (click)="manage.emit()">
+    <svg aria-hidden="true" viewBox="0 0 24 24">
+      <path
+        d="M4 10v11h16V10M2 6.5h20V11H2zM12 7v14M12 6.5C11 1 5 0 5 4c0 2 2 2.5 7 2.5ZM12 6.5C13 1 19 0 19 4c0 2-2 2.5-7 2.5Z"
+      />
+    </svg>
+    Trekking beheren
+  </button>
+  <app-draw-info />
+</div>
+<p class="hint">
+  <svg aria-hidden="true" viewBox="0 0 24 24">
+    <rect x="2" y="5" width="20" height="14" rx="2" />
+    <path d="m3 6 9 7 9-7" />
+  </svg>
+  <span>Doe je mee? Open de link in je mail.</span>
+</p>

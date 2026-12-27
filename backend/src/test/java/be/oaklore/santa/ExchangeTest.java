@@ -1,0 +1,220 @@
+package be.oaklore.santa;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+
+import java.io.IOException;
+import java.math.BigDecimal;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.time.Clock;
+import java.time.Duration;
+import java.time.Instant;
+import java.time.ZoneOffset;
+import java.util.*;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class ExchangeTest {
+    @TempDir Path dir;
+    private final Clock start = Clock.fixed(Instant.parse("2026-12-23T09:00:00Z"), ZoneOffset.UTC);
+    private final List<Draw.Guest> guests = new ArrayList<>(List.of("Ada", "Bram", "Cy", "Dani", "Ella")
+        .stream().map(n -> new Draw.Guest(n, n + "@example.org")).toList());
+    private final Draw.Request request = new Draw.Request("Ons feest", new BigDecimal("25.50"), guests);
+    private ProjectStore store;
+    private Invitations mail;
+    private Exchange exchange;
+    private int failing = -1;
+
+    @BeforeEach void setup() {
+        store = new ProjectStore(new ObjectMapper(), dir.toString());
+        mail = new Invitations(null, "http://localhost", dir.toString(), "preview", "santa@example.invalid", Optional.empty(), Optional.empty()) {
+            @Override void send(ProjectStore.Project project, int index, String key) throws IOException {
+                assertEquals(project, store.read(), "Assignment must be durable before the email is sent");
+                if (failing == index) throw new IOException();
+                super.send(project, index, key);
+            }
+        };
+        exchange = new Exchange(store, mail, start);
+    }
+
+    @Test void linksUseTheConfiguredHostAndRejectUnsafeOrigins() {
+        assertEquals("https://santa.example.org:8443", Invitations.validateOrigin("https://santa.example.org:8443/", false));
+        assertEquals("http://localhost:8381", Invitations.validateOrigin("http://localhost:8381", true));
+        for (String bad : List.of("http://santa.example.org", "https://a@b", "https://santa.test/a",
+                "https://santa.test?query", "https://santa.test/#fragment", "//santa.test", "file:///test"))
+            assertThrows(IllegalArgumentException.class, () -> Invitations.validateOrigin(bad, false));
+    }
+
+    @Test void smtpCannotStartWithoutCredentials() {
+        assertThrows(IllegalStateException.class, () -> new Invitations(null, "https://santa.example.com",
+                dir.toString(), "smtp", "santa@example.com", Optional.empty(), Optional.empty()));
+    }
+
+    private String message(int i) throws IOException {
+        return Files.readString(dir.resolve("postvak/mail-" + (i + 1) + ".txt"));
+    }
+
+    private String key(int i) throws IOException {
+        return message(i).split("#lootje=")[1].substring(0, 43);
+    }
+
+    @Test void all120OrdersYield24EquallyFrequentSingleCycles() {
+        Map<List<Integer>, Integer> counts = new HashMap<>();
+        permute(new ArrayList<>(List.of(0, 1, 2, 3, 4)), 0, counts);
+        assertEquals(24, counts.size());
+        assertTrue(counts.values().stream().allMatch(n -> n == 5));
+    }
+
+    @Test void differentGroupSizesAlwaysFormOneCircle() {
+        for (int n : List.of(3, 4, 5, 6, 7, 12, 31, 100)) {
+            for (int trial = 0; trial < 30; trial++) {
+                var next = Draw.recipients(n);
+                assertEquals(n, next.size());
+                assertCircle(next);
+            }
+        }
+    }
+
+    @Test void extraParticipantsReceiveAUniqueLinkAndRemainInTheSameCircle() throws IOException {
+        guests.add(new Draw.Guest("Flor", "flor@example.org"));
+        guests.add(new Draw.Guest("Greet", "greet@example.org"));
+        var state = exchange.start(new Draw.Request("Kerst", BigDecimal.valueOf(20), guests), 0);
+        assertEquals(7, state.deliveries().size());
+        var uniqueKeys = new HashSet<String>();
+        for (int i=0; i<guests.size(); i++) {
+            assertTrue(uniqueKeys.add(key(i)));
+            assertTrue(message(i).contains("ongeveer € 20."));
+            assertEquals(guests.get(i).name(), exchange.ticket(key(i), null).name());
+        }
+        assertCircle(store.read().members().stream().map(ProjectStore.Member::recipient).toList());
+    }
+
+    private void assertCircle(List<Integer> next) {
+        var seen = new HashSet<Integer>();
+        int i = 0;
+        for (int step = 0; step < next.size(); step++) {
+            assertTrue(seen.add(i));
+            assertNotEquals(i, next.get(i));
+            assertNotEquals(i, next.get(next.get(i)));
+            i = next.get(i);
+        }
+        assertEquals(0, i);
+    }
+
+    private void permute(List<Integer> order, int index, Map<List<Integer>, Integer> counts) {
+        if (index == order.size()) {
+            var next = Draw.linkCircle(order);
+            counts.merge(next, 1, Integer::sum);
+            assertCircle(next);
+            return;
+        }
+        for (int i = index; i < order.size(); i++) {
+            Collections.swap(order, i, index);
+            permute(order, index + 1, counts);
+            Collections.swap(order, i, index);
+        }
+    }
+
+    @Test void mailAndViewAgreeAndWishesArePrivate() throws IOException {
+        var status = exchange.start(request, 0);
+        assertTrue(status.deliveries().stream().allMatch(Exchange.Delivery::sent));
+        var keys = new HashSet<String>();
+        for (int i = 0; i < 5; i++) {
+            assertTrue(keys.add(key(i)));
+            assertFalse(Files.readString(dir.resolve("trekking.json")).contains(key(i)));
+            var ticket = exchange.ticket(key(i), "Wens " + guests.get(i).name());
+            assertEquals(guests.get(i).name(), ticket.name());
+            assertTrue(message(i).contains("Jij bent de Secret Santa van " + ticket.recipient() + "!"));
+            assertTrue(message(i).contains("ongeveer € 25,50"));
+        }
+        for (String key : keys) {
+            var ticket = exchange.ticket(key, null);
+            assertEquals("Wens " + ticket.recipient(), ticket.recipientWishes());
+            assertEquals("Wens " + ticket.name(), ticket.wishes());
+        }
+        String k = key(0);
+        assertThrows(IllegalArgumentException.class, () -> exchange.ticket(k, "a".repeat(1001)));
+        assertEquals("", exchange.ticket(k, "").wishes());
+        assertThrows(SecurityException.class, () -> exchange.ticket(Access.issue(), ""));
+    }
+
+    @Test void expiresAtExactlySevenDaysAndResendRevokesOldLink() throws IOException {
+        exchange.start(request, 0);
+        var original = key(1);
+        var nearExpiry = new Exchange(store, mail, Clock.offset(start, Duration.ofDays(7).minusMillis(1)));
+        var ticket = nearExpiry.ticket(original, "Een trui");
+        var later = new Exchange(store, mail, Clock.offset(start, Duration.ofDays(7)));
+        assertThrows(SecurityException.class, () -> later.ticket(original, null));
+        assertThrows(SecurityException.class, () -> later.ticket(original, "te laat"));
+        later.resend(1, later.status().version());
+        assertThrows(SecurityException.class, () -> nearExpiry.ticket(original, null));
+        var renewed = later.ticket(key(1), null);
+        assertEquals(ticket.recipient(), renewed.recipient());
+        assertEquals("Een trui", renewed.wishes());
+    }
+
+    @Test void failedMailCanBeRetriedAfterRestartWithoutRedrawing() throws IOException {
+        failing = 2;
+        assertFalse(exchange.start(request, 0).deliveries().get(2).sent());
+        assertTrue(exchange.status().deliveries().get(4).sent());
+        var before = store.read().members();
+        var restarted = new Exchange(store, mail, start);
+        assertThrows(IllegalStateException.class, () -> restarted.start(request, restarted.status().version()));
+        failing = -1;
+        assertTrue(restarted.resend(2, restarted.status().version()).deliveries().get(2).sent());
+        for (int i = 0; i < 5; i++) assertEquals(before.get(i).recipient(), store.read().members().get(i).recipient());
+        String valid = key(2);
+        failing = 2;
+        assertFalse(restarted.resend(2, restarted.status().version()).deliveries().get(2).sent());
+        assertNotNull(restarted.ticket(valid, null));
+    }
+
+    @Test void closingErasesProjectAndBlocksAccess() throws IOException {
+        exchange.start(request, 0);
+        String k = key(0);
+        assertTrue(exchange.close(exchange.status().version()).closed());
+        assertTrue(store.read().members().isEmpty());
+        assertThrows(SecurityException.class, () -> exchange.ticket(k, null));
+        assertThrows(IllegalStateException.class, () -> exchange.resend(0, exchange.status().version()));
+        assertThrows(IllegalStateException.class, () -> exchange.start(request, 0));
+    }
+
+    @Test void newRoundNeedsExplicitClosureAndRejectsActionsFromOldTabs() throws IOException {
+        var first = exchange.start(request, 0);
+        String oldLink = key(0);
+        exchange.ticket(oldLink, "Een boek");
+        assertThrows(IllegalStateException.class, () -> exchange.start(request, first.version()));
+        var closed = exchange.close(first.version());
+        assertThrows(IllegalStateException.class, () -> exchange.start(request, 0));
+
+        var restarted = new Exchange(store, mail, start);
+        var second = restarted.start(new Draw.Request("Nieuw feest", BigDecimal.TEN, guests.subList(0, 3)),
+            closed.version());
+        assertFalse(second.closed());
+        assertEquals(3, second.deliveries().size());
+        assertThrows(SecurityException.class, () -> restarted.ticket(oldLink, null));
+        String freshLink = key(0);
+        assertEquals("", restarted.ticket(freshLink, null).wishes());
+        assertThrows(IllegalStateException.class, () -> restarted.close(first.version()));
+        assertThrows(IllegalStateException.class, () -> restarted.resend(0, first.version()));
+        assertEquals("Nieuw feest", restarted.ticket(freshLink, null).title());
+    }
+
+    @Test void invalidAddressesDuplicatesAndInvalidBudgetDoNotStart() {
+        for (var bad : List.of(new Draw.Guest("Jan", "ADA@example.org "), new Draw.Guest("ada", "a@b.be"),
+                new Draw.Guest("Jan", "a@b.be,other@b.be"), new Draw.Guest("Jan", "a@b.be\r\nBcc: other@b.be"))) {
+            guests.set(1, bad);
+            assertThrows(IllegalArgumentException.class, () -> exchange.start(request, 0));
+        }
+        assertThrows(IllegalArgumentException.class, () -> exchange.start(new Draw.Request("Kerst", BigDecimal.ZERO, guests), 0));
+        guests.set(1, new Draw.Guest("Bram", "bram@example.org"));
+        for (int n=0; n<3; n++) {
+            var small = new Draw.Request("Kerst", BigDecimal.TEN, guests.subList(0, n));
+            assertThrows(IllegalArgumentException.class, () -> exchange.start(small, 0));
+        }
+        assertFalse(exchange.status().started());
+    }
+}

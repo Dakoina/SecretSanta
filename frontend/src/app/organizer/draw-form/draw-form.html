@@ -1,0 +1,102 @@
+@if (reviewing()) {
+  <h1>Klopt alles?</h1>
+  <p>
+    {{ model().title }} · {{ count() }} deelnemers · ongeveer <strong>{{ price() }}</strong> per
+    cadeau
+  </p>
+  <ul>
+    @for (guest of model().guests; track $index) {
+      <li class="row">
+        <strong>{{ guest.name }}</strong> {{ guest.email }}
+      </li>
+    }
+  </ul>
+  <p>
+    Controleer de namen en adressen. Na de trekking kun je niemand meer toevoegen of verwijderen.
+    @if (preview()) {
+      In de testmodus blijven de mails in het lokale postvak.
+    } @else {
+      Iedereen krijgt automatisch een persoonlijke mail met een link die 7 dagen werkt.
+    }
+  </p>
+  <div class="row">
+    <button class="secondary" (click)="reviewing.set(false)" [disabled]="busy()">Aanpassen</button>
+    <button class="primary" (click)="confirm()" [disabled]="busy()">
+      {{
+        busy()
+          ? 'Lootjes trekken…'
+          : preview()
+            ? 'Testtrekking starten'
+            : 'Lootjes trekken en mailen'
+      }}
+    </button>
+  </div>
+} @else {
+  <h1>Lootjes trekken</h1>
+  <p>Jullie vormen één kring. Niemand trekt zichzelf en geen twee mensen trekken elkaar.</p>
+  <form (submit)="$event.preventDefault(); review()">
+    <div class="details">
+      <label>Naam van de trekking<input [formField]="fields.title" /></label>
+      <label
+        >Richtprijs (ongeveer)<span class="amount"
+          ><span>€</span
+          ><input inputmode="decimal" [formField]="fields.budget" placeholder="20" /></span
+      ></label>
+    </div>
+    <div class="row heading">
+      <h2>Wie doet er mee?</h2>
+      <span role="status">{{ count() }} deelnemers</span>
+    </div>
+    <div class="headers" aria-hidden="true"><span>Naam</span><span>E-mailadres</span></div>
+    @for (guest of fields.guests; track guest; let i = $index) {
+      <div class="guest">
+        <span>{{ i + 1 }}</span>
+        <input
+          #guestName
+          [formField]="guest.name"
+          placeholder="Naam"
+          [attr.aria-label]="'Naam ' + (i + 1)"
+          autocomplete="off"
+        />
+        <input
+          [formField]="guest.email"
+          type="email"
+          placeholder="E-mailadres"
+          [attr.aria-label]="'E-mailadres ' + (i + 1)"
+          autocomplete="off"
+        />
+        <button
+          type="button"
+          class="remove"
+          [disabled]="count() <= minimum"
+          [attr.aria-label]="'Deelnemer ' + (i + 1) + ' verwijderen'"
+          [title]="count() <= minimum ? 'Minstens drie deelnemers nodig' : 'Deelnemer verwijderen'"
+          (click)="removeGuest(i)"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path
+              d="M3 6h18M9 6V3h6v3m-10 0 1 14a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1l1-14M10 10v7m4-7v7"
+            />
+          </svg>
+        </button>
+        @if (guest.email().touched() && guest.email().invalid()) {
+          <small class="error">Controleer dit e-mailadres.</small>
+        }
+      </div>
+    }
+    <div class="row actions">
+      <button class="link add" type="button" (click)="addGuest()">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
+        Deelnemer toevoegen
+      </button>
+      <small>Minstens drie deelnemers</small>
+    </div>
+    @if (error()) {
+      <p role="alert" class="error">{{ error() }}</p>
+    }
+    <button type="submit" class="primary">
+      Gegevens controleren
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></svg>
+    </button>
+  </form>
+}

@@ -1,0 +1,112 @@
+.details,
+.guest,
+.headers {
+  display: grid;
+  gap: 0.7rem;
+  align-items: center;
+}
+.details {
+  grid-template-columns: 1.65fr 1fr;
+}
+.guest,
+.headers {
+  grid-template-columns: 1.7rem 1fr 1.6fr 44px;
+  margin-top: 0.6rem;
+}
+.headers {
+  font-weight: 800;
+  color: var(--pine);
+  margin-bottom: -0.3rem;
+}
+.headers span:first-child {
+  grid-column: 2;
+}
+.guest > span {
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--inset, #e3eee3);
+  height: 1.7rem;
+  font-size: 0.9rem;
+}
+.heading {
+  margin-top: 1.4rem;
+}
+.heading h2 {
+  margin: 0;
+}
+.heading span {
+  background: var(--inset, #e3eee3);
+  color: var(--pine);
+  padding: 0.2rem 0.7rem;
+  border-radius: 2rem;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+.remove {
+  width: 44px;
+}
+.remove:enabled:hover {
+  background: var(--remove-hover, #fae5dd);
+  color: var(--berry);
+}
+.remove:disabled {
+  opacity: 0.35;
+}
+.actions {
+  margin-top: 0.5rem;
+  gap: 0.1rem;
+}
+.actions .add {
+  gap: 0.25rem;
+}
+.amount {
+  display: block;
+  position: relative;
+}
+.amount span {
+  position: absolute;
+  left: 0.85rem;
+  top: 0.68rem;
+}
+.amount input {
+  padding-left: 2rem;
+}
+.guest small {
+  grid-column: 3;
+  margin-top: 0;
+}
+form .primary,
+p + .row {
+  margin-top: 1.5rem;
+}
+@media (max-width: 600px) {
+  .guest {
+    grid-template-columns: 1.7rem minmax(0, 1fr) 44px;
+    gap: 0.4rem 0.65rem;
+    margin-top: 1.1rem;
+  }
+  .guest > input,
+  .guest small {
+    grid-column: 2;
+  }
+  .remove {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .guest input[type='email'] {
+    grid-column: 2 / -1;
+  }
+  .guest small {
+    grid-column: 2 / -1;
+  }
+  .headers {
+    display: none;
+  }
+  .details {
+    grid-template-columns: 1fr;
+  }
+  form .primary {
+    width: 100%;
+  }
+}
