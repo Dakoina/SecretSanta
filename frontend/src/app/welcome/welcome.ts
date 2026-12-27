@@ -1,10 +1,10 @@
 import { Component, output } from '@angular/core';
-import { NgOptimizedImage } from '@angular/common';
+import { Mascot } from '../mascot/mascot';
 import { DrawInfo } from '../draw-info/draw-info';
 
 @Component({
   selector: 'app-welcome',
-  imports: [NgOptimizedImage, DrawInfo],
+  imports: [Mascot, DrawInfo],
   templateUrl: './welcome.html',
   styleUrl: './welcome.css',
 })

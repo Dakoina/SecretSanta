@@ -1,0 +1,269 @@
+:host {
+  position: absolute;
+  pointer-events: none;
+  width: 100vw;
+  margin-left: -50vw;
+  left: 50%;
+  height: 68%;
+  top: 83%;
+  z-index: -2;
+  animation: arrive 0.48s ease-out;
+}
+:host-context(.paused) {
+  animation: none;
+}
+:host-context(.night) {
+  --blue: #104374;
+  --aqua: #116d84;
+  --surf: #2ca6ac;
+  --foam: #a6eee3;
+  --cloud: #e9a1aa;
+  --gull: #29224d;
+  --isles: #443569;
+  --hills: #252651;
+  --wet: #835269;
+  --dry: #604060;
+  --sand: #493853;
+  --fleck: #bd7887;
+}
+svg {
+  position: absolute;
+  stroke: none;
+  height: auto;
+}
+.sky {
+  position: absolute;
+  bottom: 174%;
+  width: 100%;
+  height: 100svh;
+  background: linear-gradient(to top, #fff2bd 0, #a8eee9 10svh, #57cbe6 25svh, #3caad8 49svh);
+}
+:host-context(.night) .sky {
+  background:
+    radial-gradient(circle, #fff6c1 1px, transparent 2px) 25px 13px/123px 104px,
+    radial-gradient(circle, #ffffffa6 1.1px, transparent 1.7px) 42px 24px/85px 73px,
+    linear-gradient(to top, #ffbc88, #cf658a 8svh, #583b85 19svh, #182047 36svh);
+}
+.sun {
+  position: absolute;
+  bottom: 3%;
+  left: 72%;
+  transform: translateX(-50%);
+  width: clamp(54px, 9vw, 13svh);
+  aspect-ratio: 1;
+  background: #fffbd5;
+  box-shadow:
+    0 0 0 13px #fff9bc4f,
+    0 0 0 32px #ffecab38,
+    0 0 53px 20px #ffe787ad;
+  border-radius: 50%;
+}
+:host-context(.night) .sun {
+  background: none;
+  box-shadow: inset 22px -13px #fff7da;
+  filter: drop-shadow(0 0 16px #fee79d);
+  transform: translateX(-50%) rotate(-18deg) scale(0.8);
+}
+.horizon,
+.sea {
+  width: 100%;
+  left: 0;
+}
+.horizon {
+  height: min(178px, 16vw);
+  bottom: 0;
+}
+.sea {
+  top: -75%;
+  height: 310%;
+}
+.palm {
+  height: min(336%, 46vw);
+  width: auto;
+  left: -3.8%;
+  bottom: -134%;
+}
+.right {
+  transform: scaleX(-1);
+  left: auto;
+  right: -2.7%;
+  bottom: -154%;
+  height: min(331%, 42vw);
+}
+:host-context(.night) .palm {
+  filter: brightness(0.68) saturate(0.83);
+}
+.boat {
+  left: 27%;
+  bottom: 130%;
+  width: min(6vw, 67px);
+  animation: float 4s ease-in-out infinite alternate;
+}
+.star,
+.shell {
+  width: min(7vw, 100px);
+  left: 20%;
+  top: 203%;
+  transform: rotate(-13deg);
+}
+.shell {
+  left: auto;
+  right: 17%;
+  width: min(5vw, 71px);
+  top: 181%;
+  transform: rotate(18deg);
+}
+.crown {
+  animation: sway 5.2s ease-in-out infinite alternate;
+}
+.tide {
+  animation: ripple 4s ease-in-out infinite alternate;
+}
+.current {
+  animation: ripple 5.4s ease-in-out -0.7s infinite alternate-reverse;
+}
+.wave {
+  animation: lap 3.9s ease-in-out infinite alternate;
+}
+.boat,
+.crown,
+.tide,
+.current,
+.wave {
+  animation-play-state: var(--play, running);
+}
+@keyframes arrive {
+  from {
+    opacity: 0.75;
+  }
+}
+@keyframes sway {
+  from {
+    transform: rotate(-4deg);
+  }
+  to {
+    transform: rotate(4deg);
+  }
+}
+@keyframes ripple {
+  from {
+    transform: translate(-15px, -3px);
+  }
+  to {
+    transform: translate(15px, 4px);
+  }
+}
+@keyframes lap {
+  from {
+    transform: translateY(-13px);
+  }
+  to {
+    transform: translateY(12px);
+  }
+}
+@keyframes float {
+  from {
+    transform: rotate(-4deg) translateY(-4px);
+  }
+  to {
+    transform: rotate(5deg) translateY(3px);
+  }
+}
+.plants,
+.crab {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: min(27vw, 42svh);
+}
+.east {
+  left: auto;
+  right: 0;
+  transform: scaleX(-1);
+}
+.crab {
+  left: 68%;
+  bottom: 6svh;
+  width: min(8vw, 11svh);
+}
+:host-context(.night) .plants {
+  filter: brightness(0.7);
+}
+@media (max-width: 940px) {
+  .plants {
+    width: min(44vw, 32svh);
+  }
+  .crab {
+    left: 44%;
+    width: 12%;
+    bottom: 10svh;
+  }
+  .boat {
+    display: none;
+  }
+}
+@media (max-width: 940px) and (max-height: 800px),
+  (max-width: 680px) and (max-height: 820px),
+  (max-height: 660px) {
+  .crab {
+    display: none;
+  }
+}
+@media (max-width: 940px) {
+  .sea {
+    width: max(100%, 610px);
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .palm,
+  .right {
+    height: min(304%, 68vw);
+    left: -14%;
+    bottom: -36%;
+  }
+  .right {
+    left: auto;
+    right: -12%;
+    bottom: -21%;
+  }
+  .sun {
+    left: 75%;
+    bottom: 5%;
+  }
+
+  .star {
+    left: 6%;
+    top: 165%;
+  }
+  .shell {
+    right: 6%;
+    top: 188%;
+  }
+}
+@media (max-width: 560px) {
+  .star,
+  .shell {
+    display: none;
+  }
+  .sun {
+    left: 63%;
+    bottom: 9%;
+  }
+  .palm {
+    height: min(294%, 94vw);
+    clip-path: inset(0 0 15% 0);
+    left: -20%;
+    bottom: -27%;
+  }
+  .right {
+    left: auto;
+    right: -21%;
+    bottom: -14%;
+  }
+}
+@media (max-width: 940px) and (max-height: 520px) {
+  .palm,
+  .right {
+    height: min(62vw, 235%);
+  }
+}

@@ -3,67 +3,8 @@
   display: block;
   max-width: 100%;
 }
-.santa {
-  position: relative;
-  display: block;
+app-mascot {
   width: min(420px, 49svh, 84vw);
-  height: auto;
-  margin: auto;
-}
-.santa img,
-.arm {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.arm {
-  position: absolute;
-  inset: 0;
-  stroke: none;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .sleeve,
-  .mitten {
-    transform-origin: 134px 230px;
-    animation: greet 8s ease-in-out infinite;
-    animation-play-state: var(--play, running);
-  }
-  .mitten {
-    transform-origin: 115px 205px;
-    animation-name: wave;
-  }
-  @keyframes greet {
-    0%,
-    5%,
-    37%,
-    100% {
-      transform: rotate(0deg);
-    }
-    12%,
-    24% {
-      transform: rotate(13deg);
-    }
-    18%,
-    30% {
-      transform: rotate(-3deg);
-    }
-  }
-  @keyframes wave {
-    0%,
-    6%,
-    37%,
-    100% {
-      transform: rotate(0deg);
-    }
-    13%,
-    25% {
-      transform: rotate(14deg);
-    }
-    19%,
-    31% {
-      transform: rotate(-10deg);
-    }
-  }
 }
 h1 {
   margin-top: 0.3rem;
@@ -161,7 +102,7 @@ h1 em {
     width: fit-content;
     margin-inline: auto;
   }
-  .santa {
+  app-mascot {
     width: min(310px, 74vw);
   }
   .intro {

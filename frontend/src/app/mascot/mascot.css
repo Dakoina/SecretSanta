@@ -1,0 +1,120 @@
+:host {
+  position: relative;
+  display: block;
+  margin-inline: auto;
+}
+.santa {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 460 / 282;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.figure {
+  display: block;
+  pointer-events: none;
+  transform-origin: 50% 93%;
+}
+@media (max-width: 560px) {
+  app-deck-chair {
+    max-width: 88%;
+    margin: auto;
+  }
+}
+.laugh {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  right: 0;
+  top: 3%;
+  padding: 0.3em 0.6em;
+  font:
+    italic 850 clamp(1rem, 5vw, var(--laugh-size, 2rem))/1.1 Fraunces,
+    serif;
+  transform: rotate(12deg);
+  background: #fffdf1;
+  border-radius: 50%;
+  color: #b32925;
+  box-shadow:
+    0 3px 0 #f6bc5d,
+    0 7px 16px #63381324;
+}
+.laugh::after {
+  content: '';
+  position: absolute;
+  top: 81%;
+  left: 16%;
+  border: 0.23em solid transparent;
+  border-top: 0.5em solid #fffdf1;
+  transform: rotate(21deg);
+}
+.chuckling {
+  animation: giggle 0.22s ease-in-out infinite;
+  animation-play-state: var(--play, running);
+}
+@keyframes giggle {
+  0%,
+  100% {
+    transform: rotate(-1.5deg) scale(1.02, 0.96);
+  }
+  50% {
+    transform: rotate(1.5deg) translateY(-2.5%);
+  }
+}
+.santa img,
+.arm {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.arm {
+  position: absolute;
+  inset: 0;
+  stroke: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sleeve,
+  .mitten {
+    transform-origin: 134px 230px;
+    animation: greet 8s ease-in-out infinite;
+    animation-play-state: var(--play, running);
+  }
+  .mitten {
+    transform-origin: 115px 205px;
+    animation-name: wave;
+  }
+  @keyframes greet {
+    0%,
+    5%,
+    37%,
+    100% {
+      transform: rotate(0deg);
+    }
+    12%,
+    24% {
+      transform: rotate(13deg);
+    }
+    18%,
+    30% {
+      transform: rotate(-3deg);
+    }
+  }
+  @keyframes wave {
+    0%,
+    6%,
+    37%,
+    100% {
+      transform: rotate(0deg);
+    }
+    13%,
+    25% {
+      transform: rotate(14deg);
+    }
+    19%,
+    31% {
+      transform: rotate(-10deg);
+    }
+  }
+}

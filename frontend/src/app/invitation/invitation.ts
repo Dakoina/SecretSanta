@@ -11,11 +11,12 @@ import {
 import { HttpErrorResponse } from '@angular/common/http';
 import { form, FormField, maxLength } from '@angular/forms/signals';
 import { SantaApi, Ticket, deadline, formatGiftDate, euros, problem } from '../santa-api';
+import { Mascot } from '../mascot/mascot';
 import { DrawInfo } from '../draw-info/draw-info';
 
 @Component({
   selector: 'app-invitation',
-  imports: [FormField, DrawInfo],
+  imports: [FormField, DrawInfo, Mascot],
   templateUrl: './invitation.html',
   styleUrl: './invitation.css',
 })

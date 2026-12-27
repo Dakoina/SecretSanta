@@ -267,6 +267,15 @@ li {
   }
 }
 
+/* Keep the scenery behind the page and the garland above the landscape. */
+app-root:has(app-coast) {
+  overflow: clip;
+  --winter: none;
+  background-color: #ffe5af;
+}
+app-root.night:has(app-coast) {
+  background-color: #493853;
+}
 :root:has(app-root.night) {
   background-color: #173754;
 }

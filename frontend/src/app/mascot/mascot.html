@@ -1,0 +1,53 @@
+@if (holiday()) {
+  <app-coast aria-hidden="true" />
+}
+<button
+  type="button"
+  class="santa"
+  [attr.aria-label]="holiday() ? 'Kietel de kerstman in zijn strandstoel' : 'Kietel de kerstman'"
+  (click)="tickle()"
+>
+  <span class="figure" [class.chuckling]="taps()" aria-hidden="true">
+    @if (holiday()) {
+      <app-deck-chair />
+    } @else {
+      <img ngSrc="santa.svg" width="460" height="282" priority alt="" draggable="false" />
+      <svg viewBox="0 0 460 282" class="arm">
+        <g class="sleeve">
+          <path fill="#ba2b28" d="M154 236Q140 266 118 241L95 211L128 192Z" />
+          <path fill="#e54836" d="M146 229Q136 253 120 235L97 209L124 193Z" />
+          <g class="mitten">
+            <path
+              fill="#da392c"
+              stroke="#a62824"
+              d="M101 208C96 195 76 185 80 165C83 147 104 146 111 161L116 174Q124 158 132 169Q136 177 127 191L124 201Z"
+            />
+            <path stroke="#ff8465" stroke-width="4" d="M87 169Q87 162 95 159" />
+            <path stroke="#ffe0a2" stroke-width="2.3" d="M103 172l5 14m-14-4 18-6m-15-3 15 11" />
+            <rect
+              x="91"
+              y="195"
+              width="48"
+              height="21"
+              rx="10"
+              fill="#fffae9"
+              stroke="#dabd93"
+              transform="rotate(-23 115 205)"
+            />
+          </g>
+        </g>
+
+        @if (taps()) {
+          <g transform="rotate(-5 228 121)">
+            <path stroke="#fcb889" stroke-width="16" d="M195 120v5m62-5v5" />
+            <path stroke="#50271f" stroke-width="5.4" d="M184 126q11-13 22-1m40 0q11-12 22 1" />
+            <path stroke="#fa7967" stroke-width="4" d="M185 133l4-3m73 0 4 3" />
+          </g>
+        }
+      </svg>
+    }
+  </span>
+</button>
+@if (taps()) {
+  <span class="laugh" aria-hidden="true">{{ taps() < 3 ? 'Hi hi!' : 'Ho ho!' }}</span>
+}

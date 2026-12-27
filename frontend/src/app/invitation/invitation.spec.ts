@@ -50,12 +50,31 @@ describe('Invitation', () => {
     expect(page.textContent).toContain('Je wensen zijn bewaard');
   });
 
+  it('preserves unsaved wishes and never submits the form during a change of scenery', async () => {
+    const save = vi.fn();
+    const ticketRequest = vi.fn().mockResolvedValue(ticket);
+    const fixture = await render({ ticket: ticketRequest, save });
+    const page: HTMLElement = fixture.nativeElement;
+    const field = page.querySelector('textarea')!;
+    field.value = 'Een verrassing';
+    field.dispatchEvent(new Event('input'));
+    const mascot = page.querySelector<HTMLButtonElement>('app-mascot button')!;
+    for (let i = 0; i < 5; i++) mascot.click();
+    await fixture.whenStable();
+    expect(page.querySelector('app-coast')).toBeTruthy();
+    expect(page.querySelector('textarea')?.value).toBe('Een verrassing');
+    expect(page.querySelector('h1')?.textContent).toBe('Jan');
+    expect(ticketRequest).toHaveBeenCalledTimes(1);
+    expect(save).not.toHaveBeenCalled();
+  });
+
   it('offers no edit option for an expired link', async () => {
     const fixture = await render({
       ticket: vi.fn().mockRejectedValue(new HttpErrorResponse({ status: 401 })),
     });
     expect(fixture.nativeElement.textContent).toContain('Deze link werkt niet meer');
     expect(fixture.nativeElement.querySelector('textarea')).toBeNull();
+    expect(fixture.nativeElement.querySelector('app-mascot')).toBeNull();
   });
 
   it('keeps tickets open beyond the browser timeout limit, then expires them', async () => {

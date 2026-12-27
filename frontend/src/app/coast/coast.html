@@ -1,0 +1,296 @@
+<div class="sky">
+  <div class="sun"></div>
+  <svg class="horizon" viewBox="0 0 1600 300" preserveAspectRatio="none">
+    <defs>
+      <g id="cloud" fill="var(--cloud, #fffef4)">
+        <path d="M0 0q1-18 20-16 10-19 35-11 38-79 93-15 35-9 49 18 42-5 53 24Z" />
+        <path d="M36 9h138m30 3h98M-37 0h62" stroke="var(--cloud, #fffef4)" stroke-width="8" />
+      </g>
+      <path
+        id="gull"
+        d="M0 0q13-4 23 10 5-13 22-13-13 4-21 20Q12 2 0 0"
+        fill="var(--gull,#207e89)"
+      />
+      <path id="sparkle" d="M0-10Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10" fill="currentColor" />
+    </defs>
+    <g opacity=".8">
+      <use href="#cloud" transform="translate(82 121) scale(1.15)" />
+      <use href="#cloud" transform="translate(367 233) scale(.66)" />
+      <use href="#cloud" transform="translate(1322 144) scale(-.82 .82)" />
+      <use href="#cloud" transform="translate(1440 225)" />
+      <use href="#gull" transform="translate(454 118) rotate(-8)" />
+      <use href="#gull" transform="translate(405 152) scale(.68) rotate(12)" />
+      <use href="#gull" transform="translate(501 164) scale(.55) rotate(-12)" />
+      <use href="#gull" transform="translate(1020 219) scale(.73) rotate(-5)" />
+      <use href="#gull" transform="translate(1064 235) scale(.48) rotate(10)" />
+    </g>
+    <path
+      fill="var(--isles,#69bfaf)"
+      d="M0 302V210Q48 180 94 218T163 220Q211 175 259 239T330 263Q358 240 404 278L487 302ZM1180 302q92-25 122-61t75-16q39 20 68-34 40-68 109 10l46 5v96Z"
+    />
+    <path
+      fill="var(--hills,#349d91)"
+      d="M0 302V256Q50 222 110 252Q164 215 210 272Q270 251 320 283L369 302ZM1308 302Q1343 276 1380 285Q1439 217 1476 252Q1552 180 1600 228V302Z"
+    />
+  </svg>
+</div>
+
+<svg class="sea" viewBox="0 0 1600 560" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="ocean" x2="0" y2="1">
+      <stop stop-color="var(--blue,#149bbb)" />
+      <stop offset=".18" stop-color="var(--aqua,#21c7cf)" />
+      <stop offset=".52" stop-color="var(--surf,#74e5d6)" />
+      <stop offset="1" stop-color="var(--foam,#edffff)" />
+    </linearGradient>
+    <linearGradient id="beach" x2="0" y1="110" y2="545" gradientUnits="userSpaceOnUse">
+      <stop stop-color="var(--wet,#f7c77f)" />
+      <stop offset=".14" stop-color="var(--dry,#fff3cd)" />
+      <stop offset="1" stop-color="var(--sand,#ffe5af)" />
+    </linearGradient>
+    <path
+      id="shore"
+      d="M-50 351Q117 355 260 271C411 179 466 122 697 110Q812 104 943 112C1177 128 1230 228 1369 289Q1468 332 1650 332V621H-50Z"
+    />
+    <g id="stream" stroke="currentColor" stroke-width="5">
+      <path d="M0 0h84m26-3h14m-83 19h133m26 0h11m39-11h86" />
+      <path d="M139 34h80m67-10h35m-82 23h21m25-3h94M27 60h33m-6 28h122" opacity=".8" />
+    </g>
+    <g id="ripples">
+      <use href="#stream" transform="translate(20 20) scale(1.4 .85)" />
+      <use href="#stream" transform="translate(1500 67) scale(-1.3 .8)" />
+      <use href="#stream" transform="translate(138 117) scale(.89 1.2)" />
+      <use href="#stream" transform="translate(936 19) scale(.83 .68)" />
+      <use href="#stream" transform="translate(1228 144) scale(.92)" />
+    </g>
+  </defs>
+  <path fill="url(#ocean)" d="M0 0h1600v560H0Z" />
+  <g color="var(--foam,#f6ffff)">
+    <use href="#ripples" opacity=".34" class="tide" />
+    <use href="#ripples" y="12" x="-60" opacity=".24" class="current" />
+    <path
+      class="tide"
+      d="M-60 144Q186 207 350 135T880 113T1660 208M-60 271Q138 303 327 196M1170 128Q1495 302 1640 211"
+      stroke="currentColor"
+      stroke-width="7"
+      opacity=".43"
+    />
+    <path
+      class="current"
+      d="M1097 5h109m-94 15h65m-126 11h206m-170 12h160m-193 14h115m28 0h37m-130 21h83m-104 16h163"
+      stroke="#fff4be"
+      stroke-width="6"
+      opacity=".77"
+    />
+    <g class="tide">
+      <use href="#sparkle" transform="translate(162 192) scale(1.2)" />
+      <use href="#sparkle" x="1151" y="68" />
+      <use href="#sparkle" x="1183" y="95" />
+      <use href="#sparkle" x="1396" y="188" />
+      <use href="#sparkle" x="367" y="164" />
+      <use href="#sparkle" x="468" y="64" />
+    </g>
+    <g class="wave">
+      <use href="#shore" stroke="currentColor" stroke-width="58" opacity=".38" />
+      <use href="#shore" stroke="currentColor" stroke-width="30" />
+    </g>
+  </g>
+  <use href="#shore" fill="url(#beach)" />
+  <use href="#shore" y="19" stroke="var(--dry,#fff1bc)" opacity=".92" stroke-width="10" />
+  <path
+    stroke="var(--fleck,#e1a95e)"
+    stroke-width="5"
+    opacity=".5"
+    d="M117 453h55m47-18h9m30-74h20m-11 66h27m64-137h10m887 61h27m39-3h6m-65 92h34m115 44h30m-21-84h36M395 182h31m777 11h29"
+  />
+</svg>
+
+<svg class="boat" viewBox="0 0 100 113">
+  <path stroke="#65483a" stroke-width="3" d="M52 91V6" />
+  <path d="M51 4 25 12 51 18Z" fill="#ed4939" />
+  <path d="M47 22Q39 60 10 81H47ZM57 14V81H94Q85 38 57 14Z" fill="#fffdf0" />
+  <path d="M47 55Q42 68 27 81H47ZM57 58l30 1 6 22H57Z" fill="#ff735a" />
+  <path d="M1 85H99L84 101H17Z" fill="#9e4337" />
+  <path stroke="#ffdaa2" stroke-width="5" d="M4 88h91" />
+  <path stroke="#fcffef" opacity=".75" stroke-width="4" d="M11 102h56m8 0h17m-53 7h30" />
+</svg>
+<svg class="palm" viewBox="0 0 460 650">
+  <defs>
+    <g id="frond">
+      <path
+        d="M0 0C53-112 228-116 294 24Q263 5 227 1L209-19L216 1L175 0L157-24L163 0L141-2L119-31L128-2L83-7L61-25L70-8Q18-8 0 0Z"
+        fill="currentColor"
+      />
+      <path
+        d="M0 0Q153-87 294 24L227 1L209-19L216 1L175 0L157-24L163 0L141-2L119-31L128-2L83-7L61-25L70-8Z"
+        fill="#064543"
+        opacity=".34"
+      />
+      <path d="M14-7Q129-77 250-4" stroke="#f4ef90" opacity=".38" stroke-width="4" />
+    </g>
+    <g id="ornament">
+      <rect x="-5" y="-18" width="10" height="8" fill="#ce8725" />
+      <circle r="14" fill="currentColor" />
+      <path d="M-13 3Q0 14 13 3Q6 21-9 10Z" fill="#943425" opacity=".38" />
+      <path stroke="#fff4c6" stroke-width="4.5" d="M-8-4q0-3 5-5" />
+    </g>
+    <g id="palm">
+      <ellipse cx="70" cy="581" rx="149" ry="15" opacity=".28" fill="#945229" />
+      <path d="M-19 576Q127 415 131 166L162 159Q177 424 60 581Q25 594-19 576Z" fill="#ad5732" />
+      <path d="M15 581Q131 412 138 174L162 159Q173 421 60 581Z" fill="#e7984c" />
+      <path d="M36 578Q140 412 156 168" stroke="#f8be68" stroke-width="10" />
+      <path
+        d="M13 542q20 16 66 8M46 493q12 20 52 15M71 444q13 19 51 18M92 389q13 19 45 18M107 340q13 13 44 14M119 286q6 13 32 14M128 239q9 8 31 11M132 202q11 6 25 6"
+        stroke="#80402c"
+        opacity=".64"
+        stroke-width="7"
+      />
+      <g transform="translate(145 170)">
+        <g class="crown">
+          <use href="#frond" color="#26855b" transform="rotate(-103) scale(.5 .73)" />
+          <use href="#frond" color="#42aa68" transform="rotate(-36) scale(.84 .89)" />
+          <use href="#frond" color="#157957" transform="rotate(-135) scale(.8 .95)" />
+          <use href="#frond" color="#0b684e" transform="rotate(150) scale(.94 1.03)" />
+          <use href="#frond" color="#209461" transform="rotate(-8)" />
+          <use href="#frond" color="#127951" transform="rotate(25) scale(.91 .94)" />
+          <use href="#frond" color="#49a85e" transform="rotate(64) scale(.61 .72)" />
+          <use href="#frond" color="#259557" transform="rotate(116) scale(.77 .92)" />
+          <g stroke="#ffca55" stroke-width="2.5">
+            <path d="M196-33V69M252-43V46M113 45V148M-61 32V124" />
+          </g>
+          <use href="#ornament" color="#ffba32" x="195" y="84" />
+          <use href="#ornament" color="#f44a38" x="252" y="62" />
+          <use href="#ornament" color="#f44a38" x="113" y="164" />
+          <use href="#ornament" color="#ffe074" x="-61" y="139" />
+          <g fill="#834022" stroke="#62361f" stroke-width="2">
+            <ellipse cx="-18" cy="14" rx="20" ry="24" />
+            <ellipse cx="19" cy="14" rx="21" ry="24" />
+            <ellipse cx="2" cy="36" rx="22" ry="24" />
+          </g>
+          <path stroke="#cb7640" stroke-width="6" d="M-29 11q2-9 9-10m8 36 7-10m19-23 7-3" />
+        </g>
+      </g>
+      <g transform="translate(37 573)">
+        <path
+          fill="#0b665a"
+          d="M-60-8Q-12-126 31-140L12-95L32-107Q22-42-10-29Q35-82 109-78L73-58L89-57Q62-29 19-16Q79-32 119-8Q58 12-60 6Z"
+        />
+        <path
+          fill="#19905c"
+          d="M-41 0Q-66-72-38-100Q-6-76 6-16Q29-75 62-84Q62-42 33-8Q69-31 93-18Q66 6 24 11Z"
+        />
+        <use href="#hibiscus" transform="translate(20 -23) rotate(25) scale(1.3)" color="#ff5844" />
+        <use href="#hibiscus" transform="translate(64 -2) scale(.82)" color="#ffb534" />
+      </g>
+    </g>
+    <g id="hibiscus">
+      <path
+        d="M-6-9Q-19-35 2-29Q23-32 9-8Q29-25 30-7Q36 9 10 6Q36 22 17 26Q3 36 0 10Q-9 36-21 25Q-35 14-10 3Q-42 4-29-12Q-24-27-6-9Z"
+        fill="currentColor"
+      />
+      <circle r="10" fill="#e22f34" />
+      <path stroke="#ffeb87" stroke-width="3" d="M-3-7 0 0 16-18M-9-2 0 0 4 9" />
+      <circle cx="17" cy="-19" r="4" fill="#ffcb41" />
+    </g>
+  </defs>
+  <use href="#palm" />
+</svg>
+<svg class="palm right" viewBox="0 0 460 650">
+  <use href="#palm" />
+</svg>
+
+<svg class="star" viewBox="0 0 160 110">
+  <ellipse cx="73" cy="87" rx="57" ry="7" fill="#aa532f" opacity=".22" />
+  <path
+    d="M65 34Q82-7 89 9L86 42Q143 47 125 57L91 66Q101 106 86 98L62 73Q20 95 27 81L44 57Q-3 26 19 26Z"
+    fill="#de583b"
+  />
+  <path
+    d="M65 34Q82-7 89 9L82 39Q147 46 122 53L86 61Q102 105 85 91L62 67Q23 92 32 73L48 52Q-3 23 25 27Z"
+    fill="#ff8860"
+  />
+  <path
+    d="M80 19 67 49 34 36M67 49l43 1M45 68l22-19 17 32"
+    stroke="#ffe2a0"
+    stroke-width="5"
+    stroke-dasharray="1 9"
+  />
+  <circle cx="137" cy="83" r="4" fill="#e7a761" />
+  <circle cx="151" cy="79" r="3" fill="#e7a761" />
+</svg>
+<svg class="shell" viewBox="0 0 110 86">
+  <ellipse cx="56" cy="71" rx="42" ry="7" fill="#aa532f" opacity=".22" />
+  <path
+    d="M41 74 9 36Q5 23 21 21Q26 6 42 13Q56-3 67 11Q85 4 89 21Q111 19 99 40L68 74Z"
+    fill="#e87b66"
+  />
+  <path
+    d="M45 67 9 36Q5 23 21 21Q26 6 42 13Q56-3 67 11Q85 4 89 21Q111 19 99 40L63 70Z"
+    fill="#fff1d2"
+  />
+  <path
+    d="M54 68 21 21Q18 32 49 68ZM54 68 42 13Q38 42 54 68L67 11Q71 32 54 68L89 21Q87 44 60 68Z"
+    fill="#ffb195"
+  />
+</svg>
+<svg class="plants" viewBox="0 0 360 170">
+  <defs>
+    <g id="border-leaves">
+      <path
+        fill="#228963"
+        d="M-20 177V74Q20 119 89 106Q76 86 82 20Q130 63 115 119Q127 82 163 66Q168 98 133 146Q206 94 259 123Q249 160 194 176Z"
+      />
+      <path
+        fill="#115e52"
+        d="M-8 177V0Q51 17 64 48L40 50L70 60L89 114L62 107L90 126Q99 85 144 51Q142 130 118 159Q154 107 225 93L203 121L229 118Q222 153 176 163Q242 137 313 171Z"
+      />
+      <path
+        fill="#124838"
+        d="M0 185V18Q67 70 84 163Q123 67 211 40Q206 83 165 122Q238 75 295 114L272 124L289 127Q248 151 190 162Q276 128 353 175Z"
+      />
+      <path
+        stroke="#4aa66c"
+        stroke-width="4"
+        d="M-4 17Q48 56 74 144M123 162Q174 126 222 116m-7 58 51-16"
+      />
+      <path
+        fill="#26aa72"
+        d="M-4 48Q40 77 47 104L24 96L49 116L76 171H-4ZM116 172Q138 135 205 123L185 146L202 145L162 177Z"
+      />
+      <use href="#hibiscus" color="#ffad32" transform="translate(52 66) rotate(17) scale(.8)" />
+      <use href="#hibiscus" color="#ff4e3b" transform="translate(97 107) rotate(-17) scale(1.34)" />
+      <use href="#hibiscus" color="#ffd85c" transform="translate(149 138) rotate(50) scale(.66)" />
+      <use href="#hibiscus" color="#ff7751" transform="translate(246 143) rotate(19) scale(.67)" />
+    </g>
+  </defs>
+  <use href="#border-leaves" />
+</svg>
+<svg class="plants east" viewBox="0 0 360 170"><use href="#border-leaves" /></svg>
+<svg class="crab" viewBox="0 0 160 106">
+  <defs>
+    <g id="claw">
+      <path
+        d="M48 77Q35 72 26 89M52 82Q40 83 38 94M57 89Q50 93 51 98M56 70Q28 76 25 52"
+        stroke="#cf4030"
+        stroke-width="6"
+      />
+      <path fill="#ed4939" d="M37 54C36 70 5 68 3 48Q0 34 8 25L22 44L24 27Q37 31 37 54Z" />
+      <path d="M9 40 14 49" stroke="#ff9767" stroke-width="5" />
+      <path d="M56 68 55 47" stroke="#e74334" stroke-width="7" />
+      <circle cx="55" cy="48" r="13" fill="#ff6539" />
+      <circle cx="55" cy="47" r="10" fill="#ffffec" />
+      <circle cx="58" cy="45" r="6" fill="#3c232b" />
+      <circle cx="60" cy="43" r="2" fill="#fff" />
+    </g>
+  </defs>
+  <ellipse cx="80" cy="97" rx="68" ry="7" fill="#ad6136" opacity=".23" />
+  <use href="#claw" />
+  <use href="#claw" transform="translate(160) scale(-1 1)" />
+  <ellipse cx="80" cy="74" rx="39" ry="22" fill="#de3b2b" />
+  <ellipse cx="80" cy="70" rx="39" ry="19" fill="#ff693d" />
+  <path d="M70 68q10 10 20 0" stroke="#641f23" stroke-width="3.5" />
+  <path d="M52 70h7m42 0h6" stroke="#ffb38c" stroke-width="6" />
+  <path d="M65 45Q64 2 110 15Q91 18 98 41Z" fill="#ea332d" />
+  <circle cx="110" cy="15" r="8" fill="#fff9dc" />
+  <path d="M64 44 100 40" stroke="#fff9dc" stroke-width="12" />
+</svg>

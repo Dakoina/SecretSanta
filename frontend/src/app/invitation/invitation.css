@@ -1,3 +1,13 @@
+app-mascot {
+  --laugh-size: 1.15rem;
+  width: min(192px, 50vw);
+  margin-bottom: -0.75rem;
+}
+app-mascot:has(app-coast) {
+  width: min(370px, 80vw);
+  margin-top: clamp(24px, 5svh, 52px);
+  margin-bottom: 0.2rem;
+}
 header {
   text-align: center;
   padding-bottom: 1.5rem;

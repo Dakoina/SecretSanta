@@ -4,6 +4,10 @@
   pointer-events: none;
   z-index: -1;
   overflow: hidden;
+}
+.winter {
+  display: var(--winter, block);
+  height: 100%;
   background:
     url('/flokken.svg') center center / max(100%, 980px) auto repeat-y,
     var(--sky, radial-gradient(ellipse at 50% 46%, #fffdf4 5%, #fff8e9 59%, #f9edd3 100%));

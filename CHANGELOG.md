@@ -1,5 +1,9 @@
 # Wijzigingsoverzicht
 
+## [v1.1.1](https://github.com/Dakoina/SecretSanta/tree/v1.1.1) · 27 december 2026
+
+Onderhoud aan de weergave op verschillende schermformaten en extra tests voor interacties.
+
 ## [v1.1.0](https://github.com/Dakoina/SecretSanta/compare/v1.0.0...v1.1.0) · 27 december 2026
 
 - De organisator kiest per nieuwe trekking de datum van de cadeau-uitwisseling. De uitnodigingen vertrekken meteen.
