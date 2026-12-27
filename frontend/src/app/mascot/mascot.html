@@ -1,3 +1,23 @@
+<audio
+  #deep
+  src="hohoho.mp3"
+  preload="auto"
+  aria-hidden="true"
+  (playing)="playing.set(true)"
+  (pause)="playing.set(false)"
+  (ended)="playing.set(false)"
+  (error)="playing.set(false)"
+></audio>
+<audio
+  #chuckle
+  src="gniffel.mp3"
+  preload="auto"
+  aria-hidden="true"
+  (playing)="playing.set(true)"
+  (pause)="playing.set(false)"
+  (ended)="playing.set(false)"
+  (error)="playing.set(false)"
+></audio>
 @if (holiday()) {
   <app-coast aria-hidden="true" />
 }
@@ -5,9 +25,9 @@
   type="button"
   class="santa"
   [attr.aria-label]="holiday() ? 'Kietel de kerstman in zijn strandstoel' : 'Kietel de kerstman'"
-  (click)="tickle()"
+  (click)="tickle(deep, chuckle)"
 >
-  <span class="figure" [class.chuckling]="taps()" aria-hidden="true">
+  <span class="figure" [class.chuckling]="laughing()" aria-hidden="true">
     @if (holiday()) {
       <app-deck-chair />
     } @else {
@@ -37,7 +57,7 @@
           </g>
         </g>
 
-        @if (taps()) {
+        @if (laughing()) {
           <g transform="rotate(-5 228 121)">
             <path stroke="#fcb889" stroke-width="16" d="M195 120v5m62-5v5" />
             <path stroke="#50271f" stroke-width="5.4" d="M184 126q11-13 22-1m40 0q11-12 22 1" />
@@ -48,6 +68,6 @@
     }
   </span>
 </button>
-@if (taps()) {
-  <span class="laugh" aria-hidden="true">{{ taps() < 3 ? 'Hi hi!' : 'Ho ho!' }}</span>
+@if (laughing()) {
+  <span class="laugh" aria-hidden="true">{{ caption() }}</span>
 }

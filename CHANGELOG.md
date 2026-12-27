@@ -1,5 +1,9 @@
 # Wijzigingsoverzicht
 
+## [v1.1.2](https://github.com/Dakoina/SecretSanta/tree/v1.1.2) · 27 december 2026
+
+Onderhoud aan de bediening op mobiel en desktop.
+
 ## [v1.1.1](https://github.com/Dakoina/SecretSanta/tree/v1.1.1) · 27 december 2026
 
 Onderhoud aan de weergave op verschillende schermformaten en extra tests voor interacties.
