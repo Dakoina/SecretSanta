@@ -3,6 +3,22 @@ import { provideHttpClientTesting, HttpTestingController } from '@angular/common
 import { SantaApi } from './santa-api';
 
 describe('SantaApi', () => {
+  it('sends the mode shown to the organizer with the test address', async () => {
+    TestBed.configureTestingModule({ providers: [provideHttpClientTesting()] });
+    const api = TestBed.inject(SantaApi);
+    const http = TestBed.inject(HttpTestingController);
+    const login = api.status('example');
+    http.expectOne('/api/admin').flush({ preview: true });
+    await login;
+    const pending = api.testMail('example', 'me@example.org');
+    const request = http.expectOne('/api/admin/test-mail');
+    expect(request.request.headers.get('Authorization')).toBe('Bearer example');
+    expect(request.request.headers.get('X-Preview')).toBe('true');
+    expect(request.request.body).toEqual({ email: 'me@example.org' });
+    request.flush({ preview: true, sent: true });
+    await pending;
+    http.verify();
+  });
   it('only closes the round the organizer is viewing', async () => {
     TestBed.configureTestingModule({ providers: [provideHttpClientTesting()] });
     const api = TestBed.inject(SantaApi);

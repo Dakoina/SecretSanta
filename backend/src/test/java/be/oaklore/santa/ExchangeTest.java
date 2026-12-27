@@ -57,6 +57,37 @@ class ExchangeTest {
         return Files.readString(dir.resolve("postvak/mail-" + (i + 1) + ".txt"));
     }
 
+    @Test void testMessageHasNoTicketAndNeverTouchesTheDraw() throws IOException {
+        for (String bad : List.of("", "x@y.test\r\nBcc: other@y.test", "a@b.be,other@b.be", "abc"))
+            assertThrows(IllegalArgumentException.class, () -> exchange.testMail(bad));
+        assertTrue(exchange.testMail("me@example.org").sent());
+        assertNull(store.read());
+        var test = Files.readString(dir.resolve("postvak/testmail.html"));
+        assertFalse(test.contains("#lootje="));
+        assertTrue(test.contains("De kerstpost komt aan!"));
+        assertTrue(Files.readString(dir.resolve("postvak/testmail.txt")).contains("Aan: me@example.org"));
+        assertThrows(IllegalStateException.class, () -> exchange.testMail("me@example.org"));
+        exchange.start(request, 0);
+        var before = store.read();
+        var later = new Exchange(store, mail, Clock.offset(start, Duration.ofSeconds(30)));
+        assertTrue(later.testMail("me@example.org").preview());
+        assertEquals(before, store.read());
+        assertEquals(test, Files.readString(dir.resolve("postvak/testmail.html")));
+    }
+
+    @Test void invitationEscapesHtmlAndUsesTheSameLinkInBothParts() throws IOException {
+        guests.set(0, new Draw.Guest("<img src=x>", "ada@example.org"));
+        exchange.start(new Draw.Request("Kerst & feest", BigDecimal.valueOf(20), guests), 0);
+        for (int i=0; i<guests.size(); i++) {
+            var html = Files.readString(dir.resolve("postvak/mail-" + (i + 1) + ".html"));
+            assertFalse(html.contains("<img"));
+            if (i==0) assertTrue(html.contains("&lt;img src=x&gt;"));
+            assertTrue(html.contains("Kerst &amp; feest"));
+            assertTrue(html.contains("href=\"http://localhost/#lootje=" + key(i) + "\""));
+            assertTrue(html.contains("ongeveer € 20"));
+        }
+    }
+
     private String key(int i) throws IOException {
         return message(i).split("#lootje=")[1].substring(0, 43);
     }

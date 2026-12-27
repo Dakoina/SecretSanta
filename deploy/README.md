@@ -46,7 +46,7 @@ Dezelfde Compose-instellingen werken met beide varianten. In het archief zit al 
 ssh -N -L 8381:127.0.0.1:8381 mijn-pi
 ```
 
-Open [de demo](http://127.0.0.1:8381/) en kies **Trekking beheren**. Kopieer in een privéterminal de waarde van `SANTA_ADMIN_KEY` uit `.env`, zonder de naam en het gelijkteken. Gebruik fictieve adressen. Open de URL uit een van de bestanden in `data/postvak/`. Deel die bestanden niet.
+Open [de demo](http://127.0.0.1:8381/) en kies **Trekking beheren**. Kopieer in een privéterminal de waarde van `SANTA_ADMIN_KEY` uit `.env`, zonder de naam en het gelijkteken. Gebruik fictieve adressen. De gele melding **Testmodus · Geen echte mails** staat bovenaan elke pagina in de demo. Je vindt de HTML- en tekstversie van de mails in `data/postvak/`. Deel die bestanden niet.
 
 **Er kan één trekking tegelijk lopen.** Voor de echte trekking kun je de proef definitief afsluiten en dezelfde installatie gebruiken. Stop de app met `docker compose down`, wijzig de instellingen en start opnieuw zoals hieronder beschreven. Eerdere proefmails blijven lokaal staan en worden bij de overstap naar SMTP niet verzonden.
 
@@ -112,6 +112,14 @@ Bij de installatie maakt `bash init.sh` een willekeurige beheersleutel. Open `.e
 2. Geef de trekking een naam en pas desgewenst de richtprijs van € 20 aan. Vul voor iedereen een unieke naam en een eigen e-mailadres in. Voeg personen toe of verwijder lege rijen tot je groep klopt. Er zijn minstens drie personen nodig.
 3. Kies **Gegevens controleren**. Met **Aanpassen** kun je fouten nog verbeteren. Bevestig met **Lootjes trekken en mailen** of, in de proef, **Testtrekking starten**. Daarna liggen alle namen en adressen vast.
 4. Controleer de verzendstatus per persoon. De beheerpagina toont geen koppels of wensen. **Nieuwe link** stuurt hetzelfde lootje nogmaals naar het oorspronkelijke adres.
+
+### Eerst een testmail sturen
+
+Meld je aan en kies **Testmail** bovenaan het beheer. Vul je eigen e-mailadres in. De app stuurt één voorbeeld zonder deelnemersgegevens of persoonlijke link. Dit kan ook tijdens een actieve trekking en verandert niets aan de lootjes. Er geldt een wachttijd van 30 seconden tussen pogingen.
+
+- In testmodus maakt **Testmail klaarzetten** lokaal `testmail.html` en `testmail.txt` aan. Een nieuwe test vervangt de vorige voorbeeldbestanden.
+- In productie verstuurt **Testmail sturen** een echte e-mail via SMTP. Je ziet dan geen gele testmelding. Controleer je inbox en spamfolder voordat je de uitnodigingen verstuurt.
+- Bij **Mailmodus onbekend** of na een wijziging van de mailinstellingen herlaad je de pagina en controleer je de modus. Het openbare eindpunt `/api/mode` vermeldt uitsluitend of de testmodus actief is.
 
 ### Een volgende ronde
 

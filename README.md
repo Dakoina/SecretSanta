@@ -39,6 +39,14 @@ Open [de lokale website](http://127.0.0.1:8381/). In de standaardtestmodus schri
 
 De sleutel geeft toegang tot de deelnemerslijst en kan de trekking definitief afsluiten. Deelnemers hebben alleen hun eigen link nodig. Zie de [beheerhandleiding](deploy/README.md#5-beheersleutel-en-nieuwe-trekkingen) als je de sleutel wilt vervangen.
 
+## Eerst een testmail sturen
+
+Meld je aan via **Trekking beheren** en kies bovenaan **Testmail**. Vul je eigen adres in. De feestelijke testmail bevat geen lootje of deelnemersgegevens. Je kunt dit ook tijdens de trekking doen. De app laat één test per 30 seconden toe.
+
+**Testmodus · Geen echte mails** staat in de demo op elke pagina. De voorbeeldmails staan in het lokale postvak als HTML en tekst. In productie verdwijnt de testmelding en verstuurt de app beide versies in één e-mail. Als de site de modus niet kan bepalen, krijg je een waarschuwing.
+
+[Bekijk de testmail](docs/testmail.png) · [Bekijk een voorbeelduitnodiging](docs/uitnodiging.png)
+
 ## Een trekking starten
 
 1. Kies **Trekking beheren**, vul de sleutel in en kies **Verder**. Bij de eerste trekking opent het formulier meteen.

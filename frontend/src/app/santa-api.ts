@@ -50,9 +50,12 @@ export function problem(error: unknown): string {
 @Service()
 export class SantaApi {
   private readonly http = inject(HttpClient);
+  private preview?: boolean;
 
   private request<T>(key: string, method: string, path: string, body?: unknown, version?: number) {
     const headers: Record<string, string> = { Authorization: 'Bearer ' + key };
+    if (method !== 'GET' && path.startsWith('admin') && this.preview !== undefined)
+      headers['X-Preview'] = String(this.preview);
     if (version !== undefined) headers['X-Draw-Version'] = String(version);
     return firstValueFrom(
       this.http.request<T>(method, '/api/' + path, {
@@ -62,8 +65,27 @@ export class SantaApi {
     );
   }
 
-  status(key: string) {
-    return this.request<Overview>(key, 'GET', 'admin');
+  async mode() {
+    const mode = await firstValueFrom(
+      this.http.get<{ preview: boolean }>('/api/mode', { timeout: 6000 }),
+    );
+    this.preview = mode.preview;
+    return mode;
+  }
+  async status(key: string) {
+    const overview = await this.request<Overview>(key, 'GET', 'admin');
+    if (this.preview !== undefined && this.preview !== overview.preview)
+      throw new HttpErrorResponse({
+        status: 409,
+        error: { message: 'De mailmodus is gewijzigd. Herlaad de pagina.' },
+      });
+    this.preview = overview.preview;
+    return overview;
+  }
+  testMail(key: string, email: string) {
+    return this.request<{ sent: boolean; preview: boolean }>(key, 'POST', 'admin/test-mail', {
+      email,
+    });
   }
   start(key: string, project: Project, version: number) {
     return this.request<Overview>(key, 'POST', 'admin', project, version);

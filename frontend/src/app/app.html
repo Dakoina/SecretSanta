@@ -1,4 +1,19 @@
 <app-festive-scene aria-hidden="true" />
+@if (mode() !== 'live') {
+  <div class="mode" role="status">
+    @switch (mode()) {
+      @case ('preview') {
+        <strong>Testmodus · Geen echte mails</strong>
+      }
+      @case ('unknown') {
+        Mailmodus onbekend · Herlaad de pagina
+      }
+      @default {
+        Mailmodus controleren…
+      }
+    }
+  </div>
+}
 <main [class.home]="page() === 'welcome'">
   @switch (page()) {
     @case ('welcome') {

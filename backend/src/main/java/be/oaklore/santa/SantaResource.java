@@ -13,6 +13,7 @@ import java.util.function.Supplier;
 @Produces(MediaType.APPLICATION_JSON)
 public class SantaResource {
     public record Update(String wishes) {}
+    public record TestAddress(String email) {}
     private final Exchange exchange;
     private final String adminKey;
 
@@ -22,26 +23,38 @@ public class SantaResource {
         this.adminKey = key;
     }
 
+    @GET @Path("/mode")
+    public Map<String, Boolean> mode() {
+        return Map.of("preview", exchange.preview());
+    }
+
     @GET @Path("/admin")
     public Response status(@HeaderParam("Authorization") String auth) {
-        return admin(auth, exchange::status);
+        return admin(auth, null, exchange::status);
     }
 
     @POST @Path("/admin") @Consumes(MediaType.APPLICATION_JSON)
     public Response start(@HeaderParam("Authorization") String auth, @HeaderParam("X-Draw-Version") long version,
-                          Draw.Request request) {
-        return admin(auth, () -> exchange.start(request, version));
+                          @HeaderParam("X-Preview") String preview, Draw.Request request) {
+        return admin(auth, preview, () -> exchange.start(request, version));
     }
 
     @POST @Path("/admin/resend/{index}")
     public Response resend(@HeaderParam("Authorization") String auth, @HeaderParam("X-Draw-Version") long version,
-                           @PathParam("index") int index) {
-        return admin(auth, () -> exchange.resend(index, version));
+                           @HeaderParam("X-Preview") String preview, @PathParam("index") int index) {
+        return admin(auth, preview, () -> exchange.resend(index, version));
+    }
+
+    @POST @Path("/admin/test-mail") @Consumes(MediaType.APPLICATION_JSON)
+    public Response testMail(@HeaderParam("Authorization") String auth, @HeaderParam("X-Preview") String preview,
+                             TestAddress body) {
+        return admin(auth, preview, () -> exchange.testMail(body == null ? null : body.email()));
     }
 
     @DELETE @Path("/admin")
-    public Response close(@HeaderParam("Authorization") String auth, @HeaderParam("X-Draw-Version") long version) {
-        return admin(auth, () -> exchange.close(version));
+    public Response close(@HeaderParam("Authorization") String auth, @HeaderParam("X-Draw-Version") long version,
+                          @HeaderParam("X-Preview") String preview) {
+        return admin(auth, preview, () -> exchange.close(version));
     }
 
     @GET @Path("/ticket")
@@ -59,8 +72,10 @@ public class SantaResource {
         return auth != null && auth.startsWith("Bearer ") ? auth.substring(7) : "";
     }
 
-    private Response admin(String auth, Supplier<Exchange.Status> action) {
+    private Response admin(String auth, String expectedPreview, Supplier<?> action) {
         if (!Access.matches(key(auth), adminKey)) return error(401, "Ongeldige beheersleutel.");
+        if (expectedPreview != null && !Boolean.toString(exchange.preview()).equals(expectedPreview))
+            return error(409, "De mailmodus is gewijzigd. Herlaad de pagina en controleer de instellingen.");
         return respond(action);
     }
 

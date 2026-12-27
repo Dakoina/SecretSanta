@@ -16,6 +16,7 @@ import java.util.List;
 @ApplicationScoped
 class Exchange {
     record Delivery(String name, String email, boolean sent, long expires) {}
+    record TestResult(boolean preview, boolean sent) {}
     record Status(boolean preview, boolean started, boolean closed, String title, BigDecimal budget, List<Delivery> deliveries, long version) {}
     record Ticket(String title, BigDecimal budget, String name, String recipient, String wishes,
                   String recipientWishes, long expires) {}
@@ -23,6 +24,7 @@ class Exchange {
     private final ProjectStore store;
     private final Invitations invitations;
     private final Clock clock;
+    private long nextTest;
 
     @Inject
     Exchange(ProjectStore store, Invitations invitations) {
@@ -35,11 +37,27 @@ class Exchange {
         this.clock = clock;
     }
 
+    boolean preview() { return invitations.preview(); }
+
     synchronized Status status() {
         var p = store.read();
         if (p == null) return new Status(invitations.preview(), false, false, "", null, List.of(), 0);
         return new Status(invitations.preview(), true, p.closed(), p.title(), p.budget(),
             p.members().stream().map(m -> new Delivery(m.name(), m.email(), m.sent(), m.expires())).toList(), p.version());
+    }
+
+    synchronized TestResult testMail(String input) {
+        String email = Draw.address(input);
+        if (email == null) throw new IllegalArgumentException("Vul één geldig e-mailadres in.");
+        if (clock.millis() < nextTest)
+            throw new IllegalStateException("Wacht even. Je kunt elke 30 seconden een testmail sturen.");
+        nextTest = clock.millis() + Duration.ofSeconds(30).toMillis();
+        try {
+            invitations.test(email);
+            return new TestResult(invitations.preview(), true);
+        } catch (IOException | RuntimeException error) {
+            return new TestResult(invitations.preview(), false);
+        }
     }
 
     synchronized Status start(Draw.Request input, long version) {

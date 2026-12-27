@@ -2,10 +2,11 @@ import { Component, computed, inject, output, signal } from '@angular/core';
 import { form, FormField, required } from '@angular/forms/signals';
 import { SantaApi, Overview, Project, euros, problem } from '../santa-api';
 import { DrawForm } from './draw-form/draw-form';
+import { TestMail } from './test-mail/test-mail';
 
 @Component({
   selector: 'app-organizer',
-  imports: [FormField, DrawForm],
+  imports: [FormField, DrawForm, TestMail],
   templateUrl: './organizer.html',
   styleUrl: './organizer.css',
 })
@@ -14,6 +15,8 @@ export class Organizer {
   private readonly credentials = signal({ key: '' });
   readonly leave = output<void>();
   protected readonly loginForm = form(this.credentials, (s) => required(s.key));
+  protected readonly sendTest = (email: string) =>
+    this.api.testMail(this.credentials().key.trim(), email);
   protected readonly overview = signal<Overview | undefined>(undefined);
   protected readonly price = computed(() => euros(this.overview()?.budget ?? 0));
   protected readonly busy = signal(false);

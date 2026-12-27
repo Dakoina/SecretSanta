@@ -1,5 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { Theme } from './theme';
+import { SantaApi } from './santa-api';
 import { Invitation } from './invitation/invitation';
 import { Organizer } from './organizer/organizer';
 import { Welcome } from './welcome/welcome';
@@ -20,6 +21,8 @@ import { FestiveScene } from './festive-scene/festive-scene';
   },
 })
 export class App {
+  private readonly api = inject(SantaApi);
+  protected readonly mode = signal<'checking' | 'preview' | 'live' | 'unknown'>('checking');
   protected readonly theme = inject(Theme);
   protected readonly paused = signal(false);
   protected readonly page = signal<'welcome' | 'organizer' | 'invitation'>('welcome');
@@ -27,6 +30,16 @@ export class App {
 
   constructor() {
     this.openLink();
+    void this.checkMode();
+  }
+
+  private async checkMode() {
+    try {
+      const { preview } = await this.api.mode();
+      this.mode.set(preview === true ? 'preview' : preview === false ? 'live' : 'unknown');
+    } catch {
+      this.mode.set('unknown');
+    }
   }
 
   protected openLink() {

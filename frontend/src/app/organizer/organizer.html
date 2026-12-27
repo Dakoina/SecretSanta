@@ -1,9 +1,14 @@
 <article class="paper" [class.compact]="!overview() || (overview()?.closed && !preparingNext())">
   <div class="toolbar">
     <strong class="brand">Secret <em>Santa</em></strong>
-    <button class="link" (click)="leave.emit()" [disabled]="busy()">
-      {{ overview() ? 'Afmelden' : 'Terug' }}
-    </button>
+    <div class="row">
+      @if (overview(); as data) {
+        <app-test-mail [send]="sendTest" [preview]="data.preview" [disabled]="busy()" />
+      }
+      <button class="link" (click)="leave.emit()" [disabled]="busy()">
+        {{ overview() ? 'Afmelden' : 'Terug' }}
+      </button>
+    </div>
   </div>
   @if (overview(); as data) {
     @if (data.closed && !preparingNext()) {

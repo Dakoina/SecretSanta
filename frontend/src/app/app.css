@@ -6,6 +6,28 @@
 :host(.paused) {
   --play: paused;
 }
+.mode {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 1.5rem);
+  font-size: 0.9rem;
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+  text-align: center;
+  color: #482607;
+  background: #ffda84;
+  border: 1px solid #ad7525;
+  box-shadow: 0 2px 6px #153d371c;
+}
+.mode strong {
+  color: inherit;
+}
+.mode + main {
+  padding-top: max(68px, 9svh);
+}
 main {
   min-height: 100svh;
   padding: clamp(32px, 8vh, 100px) 16px 86px;

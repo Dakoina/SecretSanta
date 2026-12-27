@@ -10,17 +10,11 @@ import java.io.IOException;
 import java.net.URI;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.time.Instant;
-import java.time.ZoneId;
-import java.time.format.DateTimeFormatter;
-import java.util.Locale;
 import java.util.Optional;
 
 @Startup
 @ApplicationScoped
 class Invitations {
-    private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("d MMMM yyyy 'om' HH:mm", Locale.forLanguageTag("nl-BE"))
-        .withZone(ZoneId.of("Europe/Brussels"));
     private final Mailer mailer;
     private final String origin;
     private final Path previewDir;
@@ -60,35 +54,22 @@ class Invitations {
     boolean preview() { return previewDir != null; }
 
     void send(ProjectStore.Project project, int index, String key) throws IOException {
-        var giver = project.members().get(index);
-        var recipient = project.members().get(giver.recipient());
-        String subject = "Je lootje voor " + project.title();
-        var amount = project.budget().stripTrailingZeros();
-        String price = amount.setScale(amount.scale() > 0 ? 2 : 0).toPlainString().replace('.', ',');
-        String body = """
-            Dag %s,
+        deliver(project.members().get(index).email(), "mail-" + (index + 1),
+            SantaMail.invitation(project, index, origin + "/#lootje=" + key));
+    }
 
-            Jij bent de Secret Santa van %s!
-            Hou het nog even geheim, ook als je heel slecht bent in geheimen bewaren.
+    void test(String address) throws IOException {
+        deliver(address, "testmail", SantaMail.test(origin));
+    }
 
-            We mikken op ongeveer € %s. Een ludiek cadeau is altijd welkom!
-
-            Bekijk de wensen van %s en vul je eigen verlanglijstje in via je persoonlijke link.
-            %s/#lootje=%s
-
-            Deze link werkt 7 dagen, tot %s (Belgische tijd). Stuur hem niet door.
-            Is het lijstje nog leeg? Kijk dan later nog eens via dezelfde link.
-
-            Veel plezier met zoeken!
-            De kerstman
-            """.formatted(giver.name(), recipient.name(), price,
-                recipient.name(), origin, key, DATE.format(Instant.ofEpochMilli(giver.expires())));
+    private void deliver(String address, String file, SantaMail message) throws IOException {
         if (preview()) {
             Files.createDirectories(previewDir);
-            Files.writeString(previewDir.resolve("mail-" + (index + 1) + ".txt"),
-                "Aan: " + giver.email() + "\nOnderwerp: " + subject + "\n\n" + body);
+            Files.writeString(previewDir.resolve(file + ".html"), message.html());
+            Files.writeString(previewDir.resolve(file + ".txt"),
+                "Aan: " + address + "\nOnderwerp: " + message.subject() + "\n\n" + message.text());
         } else {
-            mailer.send(Mail.withText(giver.email(), subject, body));
+            mailer.send(Mail.withText(address, message.subject(), message.text()).setHtml(message.html()));
         }
     }
 }

@@ -35,8 +35,8 @@ final class Draw {
             if (guest == null || guest.email() == null)
                 throw new IllegalArgumentException("Vul voor iedereen een naam en e-mailadres in.");
             String name = label(guest.name(), 40);
-            String email = guest.email().strip().toLowerCase(Locale.ROOT);
-            if (email.length() > 254 || !EMAIL.matcher(email).matches())
+            String email = address(guest.email());
+            if (email == null)
                 throw new IllegalArgumentException("Controleer het e-mailadres van " + name + ".");
             if (!names.add(name.toLowerCase(Locale.ROOT)))
                 throw new IllegalArgumentException("Geef iedereen een herkenbare, unieke naam. Voeg eventueel een initiaal toe.");
@@ -45,6 +45,12 @@ final class Draw {
             guests.add(new Guest(name, email));
         }
         return new Request(title, budget, List.copyOf(guests));
+    }
+
+    static String address(String value) {
+        if (value == null || value.codePoints().anyMatch(Character::isISOControl)) return null;
+        var address = value.strip().toLowerCase(Locale.ROOT);
+        return address.length() <= 254 && EMAIL.matcher(address).matches() ? address : null;
     }
 
     private static String label(String value, int limit) {

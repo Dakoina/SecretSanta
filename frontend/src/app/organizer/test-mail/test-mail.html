@@ -1,0 +1,53 @@
+<button
+  type="button"
+  class="link open"
+  aria-haspopup="dialog"
+  [disabled]="disabled()"
+  (click)="dialog.showModal()"
+>
+  <svg aria-hidden="true" viewBox="0 0 24 24">
+    <rect x="2" y="5" width="20" height="14" rx="2" />
+    <path d="m3 6 9 7 9-7" />
+  </svg>
+  Testmail
+</button>
+<dialog
+  #dialog
+  aria-labelledby="test-heading"
+  (close)="reset()"
+  (cancel)="busy() && $event.preventDefault()"
+>
+  <h2 id="test-heading">Testmail sturen</h2>
+  @if (!success()) {
+    <p>
+      @if (preview()) {
+        In de testmodus komt de mail alleen in het lokale postvak.
+      } @else {
+        Stuur één feestelijke proefmail naar je eigen adres om te kijken of hij aankomt.
+      }
+      De trekking en de lootjes blijven ongewijzigd.
+    </p>
+  }
+  <form (submit)="$event.preventDefault(); submit()" novalidate>
+    @if (!success()) {
+      <label
+        >Je e-mailadres
+        <input type="email" autocomplete="email" [formField]="fields.address" [readOnly]="busy()" />
+      </label>
+    }
+    @if (error()) {
+      <p class="error" role="alert">{{ error() }}</p>
+    }
+    <p role="status" class="success">{{ success() }}</p>
+    <div class="row">
+      <button type="button" class="secondary" [disabled]="busy()" (click)="dialog.close()">
+        {{ success() ? 'Sluiten' : 'Annuleren' }}
+      </button>
+      @if (!success()) {
+        <button type="submit" class="primary" [disabled]="busy()">
+          {{ busy() ? 'Even geduld…' : preview() ? 'Testmail klaarzetten' : 'Testmail sturen' }}
+        </button>
+      }
+    </div>
+  </form>
+</dialog>
