@@ -116,3 +116,5 @@ Copyright © 2026 Dakoina. Dit project valt onder de [GNU General Public License
 Onderdelen van derden behouden hun eigen licenties. Zie onder meer de licenties van [Fraunces](frontend/public/Fraunces-LICENSE.txt) en [Nunito](frontend/public/Nunito-LICENSE.txt), de licentie in de [Maven Wrapper](backend/mvnw) en het bestand `3rdpartylicenses.txt` uit de Angular-build.
 
 Gemaakt voor [oaklore.be](https://oaklore.be/).
+
+[RPi5 SSH](RPI5-SSH.md) · Dubbelklik op **Start-RPi5-SSH.cmd** voor vier uur gedeelde toegang vanaf deze Windows-pc.
