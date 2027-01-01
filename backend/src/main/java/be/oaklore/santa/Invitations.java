@@ -58,6 +58,11 @@ class Invitations {
             SantaMail.invitation(project, index, origin + "/#lootje=" + key));
     }
 
+    void wishesChanged(ProjectStore.Project project, int giver) throws IOException {
+        deliver(project.members().get(giver).email(), "update-" + (giver + 1),
+            SantaMail.wishesChanged(project, giver));
+    }
+
     void test(String address) throws IOException {
         deliver(address, "testmail", SantaMail.test(origin));
     }

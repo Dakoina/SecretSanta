@@ -1,5 +1,9 @@
 # Wijzigingsoverzicht
 
+## [v1.2.0](https://github.com/Dakoina/SecretSanta/tree/v1.2.0) · 1 januari 2027
+
+Je Secret Santa krijgt automatisch een mail wanneer je je verlanglijstje invult, wijzigt of leegmaakt. De wensen blijven op de site en je persoonlijke link blijft geldig. Opnieuw bewaren zonder wijzigingen stuurt geen extra mail.
+
 ## [v1.1.2](https://github.com/Dakoina/SecretSanta/tree/v1.1.2) · 27 december 2026
 
 Onderhoud aan de bediening op mobiel en desktop.

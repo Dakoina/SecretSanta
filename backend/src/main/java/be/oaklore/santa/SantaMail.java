@@ -36,22 +36,35 @@ record SantaMail(String subject, String text, String html) {
             "Bekijk en deel je wensen", link, "Veel plezier met zoeken!");
     }
 
+    static SantaMail wishesChanged(ProjectStore.Project project, int index) {
+        var giver = project.members().get(index);
+        var owner = project.members().get(giver.recipient());
+        return card("Een nieuw bericht voor je lootje", project.title(), "Dag " + giver.name() + ",",
+            owner.name() + " heeft het verlanglijstje bijgewerkt!",
+            "Open de persoonlijke link uit je uitnodiging om het lijstje te bekijken.",
+            "Heb je je lootje al open? Klik dan op ‘Vernieuwen’.", null, null, "Veel plezier met zoeken!");
+    }
+
     private static SantaMail card(String subject, String title, String greeting, String headline, String message,
                                   String note, String action, String url, String goodbye) {
+        String button = url == null ? "" : """
+                      <table role="presentation" cellspacing="0" cellpadding="0">
+                        <tr><td bgcolor="#12483c" align="center" style="border-radius:28px;mso-padding-alt:14px 22px">
+                          <a href="%s" style="display:inline-block;padding:14px 22px;font:bold 16px/1.3 Arial,sans-serif;color:#ffffff;text-decoration:none">%s</a>
+                        </td></tr>
+                      </table>
+            """.formatted(escape(url), escape(action));
         String plain = """
             %s
 
             %s
             %s
 
-            %s
-            %s
-
-            %s
+            %s%s
 
             %s
             De kerstman
-            """.formatted(greeting, headline, message, action, url, note, goodbye);
+            """.formatted(greeting, headline, message, url == null ? "" : action + "\n" + url + "\n\n", note, goodbye);
         String html = """
             <!doctype html>
             <html lang="nl-BE">
@@ -76,11 +89,7 @@ record SantaMail(String subject, String text, String html) {
                       <p style="font:17px/1.5 Arial,sans-serif;margin:12px 0 2px;color:#284b41">%s</p>
                       <h1 style="font:bold 29px/1.2 Georgia,serif;color:#b02d28;margin:0 0 16px">%s</h1>
                       <p style="font:16px/1.55 Arial,sans-serif;color:#284b41;max-width:370px;margin:0 auto 22px">%s</p>
-                      <table role="presentation" cellspacing="0" cellpadding="0">
-                        <tr><td bgcolor="#12483c" align="center" style="border-radius:28px;mso-padding-alt:14px 22px">
-                          <a href="%s" style="display:inline-block;padding:14px 22px;font:bold 16px/1.3 Arial,sans-serif;color:#ffffff;text-decoration:none">%s</a>
-                        </td></tr>
-                      </table>
+                      %s
                       <p style="font:14px/1.5 Arial,sans-serif;color:#47675d;max-width:390px;margin:18px auto 6px">%s</p>
                     </td></tr>
                     <tr><td align="center" style="border-top:1px dashed #d9cdb6;padding:20px 14px 24px">
@@ -92,8 +101,8 @@ record SantaMail(String subject, String text, String html) {
               </table>
             </body>
             </html>
-            """.formatted(escape(title), escape(greeting), escape(headline), escape(message), escape(url),
-                escape(action), escape(note), escape(goodbye));
+            """.formatted(escape(title), escape(greeting), escape(headline), escape(message), button,
+                escape(note), escape(goodbye));
         return new SantaMail(subject, plain, html);
     }
 

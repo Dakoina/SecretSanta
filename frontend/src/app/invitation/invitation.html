@@ -45,7 +45,9 @@
     </section>
     <form (submit)="$event.preventDefault(); load(true)">
       <h2><label for="wishes">Mijn verlanglijstje</label></h2>
-      <p id="privacy">Je deelt dit lijstje met degene die jouw naam heeft getrokken.</p>
+      <p id="privacy">
+        Alleen wie jouw naam trok, ziet je lijstje en krijgt een mail wanneer je wijzigingen bewaart.
+      </p>
       <fieldset [disabled]="busy()">
         <textarea
           id="wishes"

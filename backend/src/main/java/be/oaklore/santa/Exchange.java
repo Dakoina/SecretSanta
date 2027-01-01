@@ -139,14 +139,32 @@ class Exchange {
             if (!Access.matches(hash, me.fingerprint()) || clock.millis() >= me.expires()) continue;
             if (updatedWishes != null) {
                 if (updatedWishes.length() > 1000) throw new IllegalArgumentException("Gebruik maximaal 1.000 tekens.");
-                me = me.withWishes(updatedWishes.strip());
-                p.members().set(i, me);
-                store.save(p);
+                String wishes = updatedWishes.strip();
+                if (!wishes.equals(me.wishes())) {
+                    me = me.withWishes(wishes);
+                    p.members().set(i, me);
+                    store.save(p);
+                    notifyGiver(p, i);
+                }
             }
             var other = p.members().get(me.recipient());
             return new Ticket(p.title(), p.budget(), me.name(), other.name(), me.wishes(), other.wishes(),
                 me.expires(), p.exchangeDate());
         }
         throw new SecurityException();
+    }
+
+    private void notifyGiver(Project project, int owner) {
+        for (int i = 0; i < project.members().size(); i++) {
+            if (project.members().get(i).recipient() != owner) continue;
+            try {
+                invitations.wishesChanged(project, i);
+            } catch (IOException | RuntimeException failed) {
+                // Never expose the giver's identity or undo a successful save.
+                org.jboss.logging.Logger.getLogger(Exchange.class)
+                    .warn("De melding over een gewijzigd verlanglijstje kon niet worden verstuurd.");
+            }
+            return;
+        }
     }
 }

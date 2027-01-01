@@ -92,6 +92,46 @@ class ExchangeTest {
         return message(i).split("#lootje=")[1].substring(0, 43);
     }
 
+    @Test void onlyTheGiverGetsAnUpdateAndKeepsTheOriginalLink() throws IOException {
+        exchange.start(request, 0);
+        var giver = store.read().members().get(0);
+        String link = key(0);
+        String owner = key(giver.recipient());
+        var file = dir.resolve("postvak/update-1.txt");
+        exchange.ticket(owner, "   ");
+        assertFalse(Files.exists(file));
+        exchange.ticket(owner, "  Boeken  ");
+        String text = Files.readString(file);
+        assertTrue(text.startsWith("Aan: " + giver.email() + "\n"));
+        assertTrue(text.contains(guests.get(giver.recipient()).name() + " heeft het verlanglijstje bijgewerkt"));
+        String html = Files.readString(dir.resolve("postvak/update-1.html"));
+        assertFalse((text + html).contains("Boeken"));
+        assertFalse((text + html).contains("#lootje="));
+        assertFalse(html.contains("href="));
+        assertEquals("Boeken", exchange.ticket(link, null).recipientWishes());
+        assertEquals(link, key(0));
+        try (var files = Files.list(file.getParent())) {
+            assertEquals(2, files.filter(f -> f.getFileName().toString().startsWith("update-")).count());
+        }
+        Files.delete(file);
+        exchange.ticket(owner, "Boeken");
+        exchange.ticket(owner, null);
+        assertFalse(Files.exists(file));
+        exchange.ticket(owner, "Sokken");
+        Files.delete(file);
+        exchange.ticket(owner, "");
+        assertTrue(Files.exists(file));
+        assertEquals("", exchange.ticket(link, null).recipientWishes());
+    }
+
+    @Test void deliveryFailureDoesNotLoseTheSavedWishes() throws IOException {
+        exchange.start(request, 0);
+        String owner = key(store.read().members().get(0).recipient());
+        Files.createDirectory(dir.resolve("postvak/update-1.html"));
+        assertEquals("Mok", exchange.ticket(owner, "Mok").wishes());
+        assertEquals("Mok", exchange.ticket(key(0), null).recipientWishes());
+    }
+
     @Test void all120OrdersYield24EquallyFrequentSingleCycles() {
         Map<List<Integer>, Integer> counts = new HashMap<>();
         permute(new ArrayList<>(List.of(0, 1, 2, 3, 4)), 0, counts);

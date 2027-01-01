@@ -11,6 +11,7 @@ Organiseer een cadeautjesronde voor familie of vrienden op je eigen server. Iede
 - Het formulier begint met vijf personen en een aanpasbare richtprijs van **ongeveer € 20**. Een ludiek cadeau is altijd welkom.
 - Deelnemers hebben geen account nodig. De links werken tot en met de dag van de cadeau-uitwisseling, ook als je ze opnieuw opent.
 - De organisator ziet wie een uitnodiging kreeg en kan een nieuwe link sturen zonder opnieuw te trekken.
+- Als je je verlanglijstje invult, wijzigt of leegmaakt, krijgt je gever automatisch een melding. De wensen blijven op de site. Gebruik de persoonlijke link uit de uitnodiging. In de testmodus staat de laatste melding per gever in het lokale postvak als `update-1.html`, `update-1.txt`, enzovoort.
 - De Nederlandse interface volgt automatisch de zonsopgang en zonsondergang in Brussel. Met de zon of maan kies je zelf een weergave. **Auto** hervat de automatische wissel. De browser onthoudt je keuze.
 - De sneeuw, kerstlichtjes, wuivende kerstman en rookpluimen kun je pauzeren. De site respecteert de voorkeur voor minder beweging en laadt de illustraties en lettertypes lokaal.
 
